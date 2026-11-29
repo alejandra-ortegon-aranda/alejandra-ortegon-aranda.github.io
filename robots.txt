@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alejandra-ortegon-aranda.github.io/sitemap.xml
