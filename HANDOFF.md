@@ -8,7 +8,11 @@ Planning files: project/FACTS.md (only source of facts), project/work/<role>/ re
 - Plan (to confirm at Phase 3): build in this repo so it serves at the root and later at her name domain; /sarasota/ URLs redirect.
 
 ## Status
-- Phase 0: asked for basics; facts in FACTS.md, many still missing.
-- Phase 1: IN PROGRESS. Market analyst + strategist (one Sonnet agent), SEO + AEO/GEO (one Sonnet agent) running.
+- Phase 0: done; facts in project/FACTS.md.
+- Phase 1: DONE 2026-12-04 (reports in project/work/). Gap: no verified competitor list for the guides-site angle (search budget spent on wrong premise, page fetches blocked). Redo a small pass when web access allows.
+- Phase 1 outcomes: positioning = plain EN/ES answers on renting, owning, investing in Sarasota from inside apartment management, pointing to licensed pros. Keep existing 12 URLs, add areas, flood zones, hidden costs, manage from abroad, FIRPTA, /about/. Person schema with stable @id on every page.
+- Note: GitHub Pages cannot do server 301s; use redirect stub pages (meta refresh + canonical) when moving /sarasota/ to the root.
+- Waiting on her: Phase 1 usage numbers and "go"; main visitor action; email; can employer be named; license reactivation plans; GitHub reconnect so pushes work.
+- Phase 2 needs: WebFetch/network to open inspiration sites (currently blocked).
 - Environment note: Bash has no general internet. WebSearch works; WebFetch cannot resolve most hosts, so research is from search snippets only. Push to GitHub refused (403) until she reconnects GitHub; work exists only in this container.
 - First research pass used the wrong premise (active agent). Both agents re-briefed; reports in project/work/ being overwritten.
