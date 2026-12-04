@@ -1,59 +1,52 @@
-# Business strategist report: Alejandra Ortegon Aranda
-Based only on FACTS.md (2026-12-04) and market report. Anything not in FACTS.md is a placeholder or a question.
+# Business strategist report (re-targeted): educator and property-management professional
+Basis: her live site files (read 2026-12-04) and FACTS.md. FACTS.md still says she is a licensed associate focusing on selling; the coordinator and her site say the license is INACTIVE and she does not provide brokerage. FACTS.md needs correcting before build.
 
 ## Positioning options
-A. "Sarasota real estate, explained in English and Spanish." Clear guidance for buyers and sellers who want every step in the language they think in. Strength: true, verifiable (she speaks both), differentiates from "speaks Spanish" tags. Risk: sounds like a translation service.
-B. "A business-minded Sarasota agent who runs your purchase or sale like a plan." Numbers, budgets, clear steps; bilingual. Draws on her business-administration studies and investor background. Risk: needs her confirmation of investor experience and what "consultant" means.
-Recommended: A with B as supporting proof: "Alejandra Ortegon Aranda helps English and Spanish speaking buyers and sellers in Sarasota understand each step, in plain language, before they sign anything." No claim of rank, volume or years.
+A. "Plain-language guides to living, renting and investing on Florida's Gulf Coast, in English and Spanish, from someone who works inside Sarasota apartment management." Audience: renters and newcomers first.
+B. "From inside property management: what owners and investors abroad should know before they buy in Sarasota." Audience: foreign and out-of-state investors.
+Recommended: A as the site's main promise, B as the second door (her site already has this structure). One sentence: "Alejandra explains Sarasota renting, owning and investing in plain English and Spanish, from the inside of apartment management, and sends you to licensed professionals for the rest."
+Why people should read her: she handles leases, maintenance, budgets and hurricane plans daily; she is bilingual; she is not selling you a house. Never claim rank, volume, or "expert" without proof.
+
+## Visitor actions (ranked, confirm with her)
+1. Read the guide (primary).
+2. Newsletter or "get the checklist" (hurricane checklist, renter's checklist, bilingual notice templates). [CONFIRM: tool and consent text]
+3. YouTube and Instagram follow (channels exist).
+4. Contact for questions or collaboration [CONFIRM: email only?]. No "work with me to buy" button.
+Anyone who needs a sale or purchase is pointed to "licensed professionals" in general; naming specific agents needs her decision and legal review (referral fees must be avoided).
 
 ## Offer framing
-Lead with what a newer bilingual agent can deliver without a track record:
-1. Buyer guidance in both languages, including how the buyer agreement works (lead service, [CONFIRM: she takes buyers]).
-2. First consultation: a clear conversation about goals and budget (price placeholder or free: [CONFIRM]).
-3. Sellers: process explanation and what she will do (only after confirming she lists, and under which brokerage and supervision).
-4. Investors / relocation from Latin America: only if confirmed. Strong niche fit with her Colombia link, but do not imply it until she says so.
-Rentals, property management: hidden until confirmed.
-Primary action: one button, [CONFIRM: call, text, WhatsApp, or book]. Phone and hours at top once known.
+Lead with free guides: renting checklist, hurricane season for renters, foreign buyer guide. Next: hidden costs, managing from abroad, neighborhoods. Later: Own & Finance calculators, Landlord Lab, Careers. Do not promote "coming soon" sections as available; show them as a roadmap with "notify me".
 
-## Showing fees honestly
-- No invented numbers. Page "How I get paid" with placeholders: [CONFIRM: buyer agreement terms, length, cancellation], [CONFIRM: listing commission policy], [CONFIRM: consultation free or paid].
-- State the principle that is true industry-wide: commission is negotiable and set by agreement; since the 2024 NAR settlement, a written buyer agreement is needed before touring and compensation is spelled out upfront (verify wording with attorney and brokerage; source: Florida Realtors, floridarealtors.org/news-media/news-articles/2023/06/it-time-introduce-buyer-representation-agreements).
-- Fees are set by her brokerage and her agreement with it; she may not be free to publish rates. Ask.
-- Offer a downloadable sample agreement only if brokerage provides it.
-- Never write "lowest fees", "free", "no cost" or "save thousands".
+## Money and fees honestly
+- She sells nothing on the site as of now. Say so plainly (her site already states she doesn't sell properties or arrange financing).
+- No prices, no commissions, no "free consultation". If she later adds paid items (templates, consulting): [CONFIRM: any paid product, and employer permission].
+- If affiliate links or ads ever appear, disclose them. [CONFIRM: none planned]
 
-## Objections and honest answers
-1. "She is new." Say it plainly. Answer needs: year licensed, brokerage, who supervises or mentors, transactions closed (or none). Offer: a broker backs every deal [CONFIRM], she answers directly.
-2. "She is a student." True: she studies business administration at UPTC. Reframe only as skill (numbers, planning). Need: study schedule, availability.
-3. "Is she based partly in Colombia?" Need: where she lives and works now, time zone, who covers when she is away, in-person showings. Never imply presence she lacks.
-4. "Will she answer when I call?" Need: hours, response time she can keep, WhatsApp use.
-5. "Does she know Sarasota?" Need: areas she knows, how long, which neighborhoods. Placeholder [CONFIRM: areas served]. Do not write "local expert" without proof.
-6. "Is she really licensed?" Need: license number so visitors can verify at the Florida DBPR license lookup.
-7. "Who is her brokerage? Is this legit?" Need brokerage name; legally required in ads (verify with attorney).
-8. "Does she have reviews?" Need: links or an honest "no reviews yet" with what to expect instead (call her, ask for the process).
-9. "What will this cost me?" See fee section. Need her answer.
-10. "Is her Spanish real or just a tag?" Show the whole site in Spanish; offer a call in Spanish. Need her confirmation of services in both languages (contracts are in English; say so honestly).
-11. "Can she handle my situation (investor, relocation, foreign buyer, ITIN, financing)?" Need: what she handles and what she refers out (lender, attorney, tax adviser). Say she does not give legal or tax advice.
-12. Sellers: "Can a newer agent price and market my home?" Need: her marketing tools, photographer, comparative market analysis method, brokerage support.
-13. "Do I need a contract just to talk or see homes?" Honest answer: explain buyer agreement terms, can negotiate, can ask questions first. Need her policy.
-14. "Privacy: what do you do with my data?" Need: contact form handling, tool used, privacy page.
-15. "Can I trust her investor advice?" Need: what investing she has done and what she may state (no guarantees on returns).
-16. "Are you REALTOR?" Do not use the word until NAR membership is confirmed.
+## Objections from a hesitant visitor and honest answers
+1. Is she selling me something? No; say what she does and does not do. Need: confirmation she gets no referral pay.
+2. Is she a real estate agent? Honest: license inactive, no brokerage. Use her existing disclaimer wording.
+3. Why trust a student? Daily property-management work plus study; cite sources in each guide; state last reviewed date. Need: years in property management, role title.
+4. Does her employer endorse this? No; site says opinions are her own. Need: employer's policy on outside publishing and naming the company.
+5. Is the information legal advice? No; point to attorney, CPA, lender. Cite statutes and official pages in guides.
+6. Is the Spanish a machine translation? It must be reviewed by her; label "written by Alejandra". Need her confirmation.
+7. Is she in Sarasota or Colombia? Site says Sarasota; confirm current residence.
+8. Is the information current (laws, insurance rules change)? Add "last reviewed" date and sources.
+9. Foreign buyer: can she help me buy or manage my unit? She cannot sell; whether she or her employer manages third-party rentals is a question for her. Do not imply.
+10. Landlord: will she send me tenants or run my property? Same: need her answer and legal check.
+11. What does she get out of this site? Need her honest reason (career, community, YouTube); the About page says she started it because the same questions recur.
+12. Privacy: newsletter data handling. Need tool and policy.
 
 ## Questions we must ask her
-1. Brokerage name, broker contact, and may she publish rates or policy?
-2. License number and year licensed. Is she full-time or part-time?
-3. Realtor membership (NAR, local association, MLS access)?
-4. Where does she live and work; Colombia time; who covers when away?
-5. Phone, email, WhatsApp, hours; preferred main action.
-6. Areas served; which neighborhoods; any she avoids.
-7. Services: buyers, sellers, rentals, investors, relocation; which first.
-8. Ideal client and what makes that client hesitate (her words).
-9. Transactions closed, reviews, testimonials with permission, any links.
-10. Fee, commission, buyer agreement policy; consultation free or paid.
-11. What does "consultant and investor" mean in detail; what may be claimed publicly?
-12. Is her Spanish written to client standard, or should a native review of Spanish copy be arranged?
-13. Photo permission and extra photos; logo, colors, existing brand.
-14. What does she want to keep from the current course blog? (Site replaces it only after final yes.)
-15. Does she want a short bio line about UPTC study, and in what words?
-16. Domain and email she owns; social links.
+1. Confirm: license inactive since when; does she plan to reactivate? Under which broker?
+2. Employer name: may we name it? Written OK for outside publishing?
+3. Exact job title and years in property management; leasing licenses or certifications (e.g. CAM, if any)?
+4. Does she or her employer manage third-party owner properties, including for foreign owners?
+5. Goal of the site: career, audience, YouTube income, future brokerage, consulting?
+6. Preferred main action: newsletter, download, contact, YouTube? Email address to show?
+7. YouTube channel: topics, frequency, language; may we embed?
+8. Is the Spanish her own writing, or does she want a native review?
+9. Any referral relationships or compensation? Any plan to accept them?
+10. Photo and bio permission; keep UPTC line wording?
+11. Do guides need a lawyer's review? Budget for a one-time attorney check of the disclaimer and ad rules.
+12. Which guides first, and "coming soon" dates she can keep?
+13. What happens to the current course blog content at Phase 5?

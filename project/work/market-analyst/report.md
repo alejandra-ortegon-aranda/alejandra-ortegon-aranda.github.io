@@ -1,69 +1,47 @@
-# Market analyst report: Sarasota competitors for Alejandra Ortegon Aranda
-Date checked for every item: 2026-12-04. Budget used: 6 of 6 searches, 5 fetches attempted.
+# Market analyst report (re-targeted): bilingual Sarasota info and education space
+Date: 2026-12-04. Supersedes the earlier agent-competitor version.
 
-## Method limit (read first)
-Every WebFetch failed (host not resolvable in this session: homes.com, compass.com, coldwellbankerluxury.com, nexthome.com, law.cornell.edu). So nothing below comes from reading a competitor's own website. Facts are search-result snippets from profile pages on portals and brokerage sites. Website weaknesses are NOT verified by visit; they are listed as "to check by eye". Review counts were not visible in any snippet: all "unknown". To fix this, allow those hosts and re-run, or have a human open each URL.
+## Honest status
+The 6-search budget was spent on the old agent brief and every fetch to outside hosts failed (hosts not resolvable in this session). So I could NOT research the new competitor set of 8 to 12 info sites, blogs, YouTubers and foreign-buyer or landlord resources. I will not invent them. What follows is what is verified, a research plan, and the ground truth about her own site.
 
-## Competitors
-Profiles are brokerage or portal profiles, not personal sites. That itself is a finding: most bilingual agents found were reachable only through a brokerage template page.
+## Ground truth about Alejandra (source: /home/user/sarasota index.html, live/index.html, invest/index.html, read 2026-12-04)
+- Works in multifamily apartment property management in Sarasota for a Gulf Coast apartment company (employer name not on site).
+- Florida sales associate license currently INACTIVE; site states she does not provide brokerage services. Site says opinions are her own, not her employer's.
+- Bilingual EN/ES educational guides site. Sections: Live in Sarasota (renting checklist, hurricane season for renters, neighborhoods coming soon), Invest from Anywhere (foreign buyers guide live; hidden costs and managing a rental from abroad coming soon), Own & Finance, Landlord Lab, Careers in Apartments (all coming soon).
+- Links: YouTube @ALEJANDRAORTEGONARANDA, Instagram alejandra_aranda0, LinkedIn. Studies at UPTC.
+- Current gap in her own site: most pages "Coming soon"; no newsletter or download action seen in the three files read; no contact method seen.
 
-1. Mery Rocha, homes.com profile. https://www.homes.com/real-estate-agents/mery-rocha/j4t6vn6
- - Claims: "proud bilingual agent fluent in both English and Spanish", guides the Spanish-speaking community through buying and selling. Fees: not seen. Reviews: unverified. Weakness: portal page, own site not found. Source: search snippet, 2026-12-04.
-2. Rodrigo Posada, Compass. https://compass.com/agents/rodrigo-posada
- - Claims: languages Spanish; buyer and listing representation, relocation consulting, property management, international investment. Fees: not seen. Reviews: unverified. Weakness (unverified): brokerage template, Spanish may be only a language tag. Source: snippets, 2026-12-04.
-3. Enrique and Lisa Coletti, Coldwell Banker, 100 N Tamiami Trl. https://www.coldwellbankerluxury.com/specialist/g7d48Q2/enrique-coletti
- - Claims: "bilingual (Spanish) team, offering their clients incredible service". Fees and reviews: unverified. Weakness: brokerage template, generic promise. Source: snippet, 2026-12-04.
-4. Norma Mladineo, Coldwell Banker. https://www.coldwellbanker.com/fl/sarasota/agents/norma-mladineo/aid-P00200000FSjxe4ROBAUx2Z4Dcp8H19fyMVOAqMS
- - Claims: originally from Mexico City, fluent English and Spanish. Fees/reviews: unverified. Weakness: template profile. Snippet, 2026-12-04.
-5. Javier Agudelo, Coldwell Banker, St. Armands. https://www.coldwellbankerhomes.com/fl/sarasota/agent/javier-agudelo/aid_299056
- - Claims: "dedicated bilingual real estate professional ... both English and Spanish". Colombian-sounding surname, so possibly a direct comparison for Alejandra (do not assume). Fees/reviews unverified. Snippet, 2026-12-04.
-6. Desiree Doggett, NextHome. https://www.nexthome.com/agent/Desiree-Doggett/24284
- - Claims: Sarasota-based, 12 years experience, bilingual English/Spanish. Fees/reviews unverified. Snippet, 2026-12-04. Her 12 years is the "experience" gap Alejandra cannot match.
-7. Elizabeth Williams, Coldwell Banker Luxury. https://coldwellbankerluxury.com/specialist/MVOQX9P5/elizabeth-williams
- - Claims: from Venezuela, in Sarasota 24 years, serves local and international clients. Luxury positioning. Fees/reviews unverified. Snippet, 2026-12-04.
-8. Veronica Alves, Raveis, Sarasota. https://www.raveis.com/veronicaalves
- - Claims: speaks Portuguese, Spanish, Italian, English; has a testimonials page (https://www.raveis.com/agent/VeronicaAlves/testimonials/16023), count not read. Snippet, 2026-12-04.
-9. Century 21 Beggins Enterprises agents (e.g. Aurelia Nolin). https://espanol.century21.com/agente-inmobiliaria/aurelia-nolin-P80130332
- - Offers a Spanish-language profile layer; snippet says office pages carry a notice that the translation is automatic and not exact. Shows how a big brand does "Spanish": machine translation. Snippet, 2026-12-04.
-10. Big team: Team Treiman, Michael Saunders & Company. https://www.realtrends.com/team-profile/team-treiman-florida-michael-saunders-company/
- - Claim (RealTrends profile): based on 2025 sales data, 59 sides, $47.47M volume, city volume rank 9. Own site not visited. Snippet, 2026-12-04.
-11. Big team: Kim and Michael Ogilvie, Michael Saunders. https://www.homes.com/real-estate-agents/kim-ogilvie/jn533e6
- - Claim: top producing team, Sarasota County top team in several years through 2016 (dated). Snippet, 2026-12-04.
-12. Alan Hernandez, commercial investment broker, Spanish speaking. https://loopnet.ca/commercial-real-estate-brokers/profile/alan-hernandez/gz4w0rwb
- - Commercial focus; only relevant for investors. Snippet, 2026-12-04.
+## Competitor set: categories to research (not yet researched, no claims made)
+1. Relocation guides for Sarasota (tourism or chamber style). Seen in a search result only, not read: https://www.visitsarasota.com/relocation/michael-saunders-company (looks like a brokerage listing on a relocation hub, unverified).
+2. "Moving to Sarasota" blogs and YouTube channels (English).
+3. Spanish-language Florida Gulf Coast info sites and channels.
+4. Foreign-buyer education sites (Latin American buyers in Florida).
+5. Renter resources (tenant rights, Florida landlord-tenant law summaries) and small-landlord resources.
+6. Property-management bloggers who are bilingual.
+Needed per entry: URL, claim, language coverage, update frequency, call to action, monetization (lead generation for agents?), and where the content is thin. Needs fetch access or manual review.
 
-Fees and commission: none of the pages in the snippets showed a fee page or buyer agreement explanation. Not confirmed as absent; not read. Context source: Florida Realtors on buyer agreements, https://floridarealtors.org/news-media/news-articles/2023/06/it-time-introduce-buyer-representation-agreements ; a Bankrate Sarasota page (https://bankrate.com/real-estate/agents/fl/sarasota) says buyer-side commission is typically 2 to 3 percent and often negotiable (secondary source, not verified).
+## Pattern evidence we do have (from earlier searches, snippets only)
+- Bilingual agents on portals are mostly brokerage template profiles with "speaks Spanish" tags, and Century 21's Spanish pages carry a notice that translation is automatic and not exact (https://espanol.century21.com/agente-inmobiliaria/aurelia-nolin-P80130332, 2026-12-04, snippet). Implication: agent pages are sales pages, not neutral guides, so a plain educational site in real Spanish is a possible gap. Unverified beyond that.
+- Florida-wide directory marketing claims few Spanish speaking agents (https://www.fastexpert.com/top-real-estate-agents/florida/spanish/, unverified marketing claim).
 
-## Weak spots seen across the field (pattern, not per-site proof)
-- Spanish is a tag ("speaks Spanish") on an English template, or machine translation.
-- Promises are generic ("incredible service").
-- Claims of experience and volume dominate; a newer agent cannot win that contest.
-- No snippet showed plain answers on commission or buyer agreements.
-- Nothing seen aimed at Colombian or Latin American buyers relocating or investing.
+## Gaps she could honestly own (hypotheses to test against competitors)
+1. Insider view of renting and managing apartments in Sarasota, from someone who does it daily.
+2. Real Spanish, not machine translation, with side-by-side English.
+3. Hurricane, insurance, flood zone explanations for renters (few agents focus on renters).
+4. Foreign buyer reality check: costs, taxes, management from abroad.
+5. Neutral: not selling, so can say "ask a CPA, lender, attorney" without a pitch (true per her site).
+6. Bilingual resident notice templates for small landlords (Landlord Lab), with "education, not legal advice".
+7. Career path guides for bilingual leasing and property management staff.
 
-## Gaps Alejandra could honestly own
-1. A fully written Spanish site (not machine translated), with real content, subject to her confirming her Spanish is her own writing standard.
-2. Plain-language explanation of the post-2024 buyer agreement, in both languages. Needs her written fee policy.
-3. A step-by-step buying guide for people buying from abroad or new to US process (confirm she serves them).
-4. Business-administration angle: numbers, budgets, investor thinking (she describes herself as consultant and investor; confirm scope).
-5. Responsiveness promise she can actually keep (needs her real hours and response time).
-6. Direct contact first: phone, WhatsApp, booking visible at the top (needs her channels).
-7. Honest "new agent" framing: tell clients what she does and who backs her (needs brokerage/mentor facts).
-Do not claim: top producer, years, reviews, sales volume. None confirmed.
-
-## Legal checks (verify with attorney / DBPR / FREC)
-Rule: Fla. Admin. Code 61J2-10.025 (Advertising). Could not read official text (flrules.org and Cornell not fetched). From search snippets of secondary sources:
-- The licensed name of the brokerage must appear in all real estate advertisements; abbreviations reportedly not allowed (Florida Realtors Q&A 2013, may be dated). https://www.floridarealtors.org/LegalCenter/AskanAttorney/Advertising-Legal-FAQs.cfm
-- Online, the brokerage name must be adjacent to or immediately above or below the point of contact information (rule text quoted in snippet; source https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-61J2-10-025).
-- A personal name used in ads must at least use the last name as registered with FREC.
-- Ads must not be false, deceptive or misleading. A sales associate cannot call themselves a broker.
-- Team names: Rule 61J2-10.026; sources conflict on relative print size.
-- Sales associates must advertise under their employing brokerage; the snippets did not confirm exact wording. Verify with attorney.
-NAR REALTOR marks (NAR Membership Marks Manual, https://www.nar.realtor/sites/default/files/documents/2022-association-membership-marks-manual-2022-03-11.pdf ; rules page https://www.nar.realtor/membership-marks-manual/license-to-use-the-marks):
-- Only active NAR members may use REALTOR; use it only to identify membership (substitute the word "member" test).
-- Not as part of a business name, not with descriptive words, stop if membership lapses (care with domain and email).
-Until her membership is confirmed, the site says "real estate sales associate" and never REALTOR. Verify with attorney.
+## Legal: what an INACTIVE licensee may or may not do online in Florida (verify with attorney / DBPR / FREC)
+Not verified from primary text; sources below were only seen as search snippets and could not be fetched.
+- Rule 61J2-10.025 (Advertising) governs ads placed by licensees; secondary sources say brokerage name must appear in real estate ads, and ads must not be false or misleading (https://www.floridarealtors.org/LegalCenter/AskanAttorney/Advertising-Legal-FAQs.cfm, snippet 2026-12-04).
+- Chapter 475, Florida Statutes, restricts compensated brokerage activity to active licensees. Not read this session. Question for attorney: does an inactive license holder risk unlicensed-activity claims by publishing listings, "find a home" calls to action, or referral language, and may they receive referral fees?
+- Safest working rules for the site (draft, attorney to approve): no listings, no property for sale or rent offers, no "I can help you buy", no commission or referral compensation, no "licensed agent" or "REALTOR". Describe the license as "Florida sales associate license, currently inactive", as her site already does. Show her title as property management professional. Keep employer disclaimer.
+- Property management: managing rentals for others for compensation in Florida can itself need a license (property management of rentals is real estate activity under ch. 475). Her work is as an employee of an apartment company; ask the attorney what she may say about it.
+- NAR REALTOR marks: only active NAR members, to identify membership; never in business names or domains (https://www.nar.realtor/membership-marks-manual/license-to-use-the-marks, snippet 2026-12-04). She is not a member per inactive license (confirm). Do not use the word.
+- Educational disclaimers: keep "not legal, tax, financial or immigration advice".
 
 ## Blockers
-- Fetch tool blocked: no competitor site read, no review counts, no official rule text.
-- Allow homes.com, compass.com, coldwellbanker domains, flrules.org, law.cornell.edu to complete.
+- Network allowlist needed: floridarealtors.org, flrules.org, nar.realtor, leg.state.fl.us, myfloridalicense.com, plus competitor hosts.
+- Search budget spent; competitor set needs a human or a second research pass.

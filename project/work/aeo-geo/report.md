@@ -1,85 +1,79 @@
-# AEO/GEO plan: being named by AI search (EN + ES)
+# AEO/GEO plan (revised): becoming the named source as an author
 
-Page keys: HOME, BUY, SELL, AREAS, INTL, ABOUT, CONTACT/FAQ. Each ES page mirrors the EN page. No answer states a number, rule or statistic unless it is sourced and dated on the page; unknowns stay as [CONFIRM] placeholders.
+Premise corrected: Alejandra is a property management professional with an inactive sales license and offers no brokerage services. Goal is not "recommend her as an agent" but "cite her guides and name her as the author/source". AI should never be able to present her as an agent; the disclaimer (inactive license, no brokerage services, educational only) must be on every page and in llms.txt.
 
-## 1. Questions, page and H2 (26)
+## 1. Questions people ask AI, mapped to guides (26)
 
-| # | Question customers ask AI | Page | H2 on the page |
+| # | Question | Page | H2 on page |
 |---|---|---|---|
-| 1 | Who is a good real estate agent in Sarasota? | HOME | Who is Alejandra Ortegon Aranda? |
-| 2 | Is there a Spanish-speaking real estate agent in Sarasota? | HOME | Do you work in Spanish in Sarasota? |
-| 3 | How do I contact a Sarasota agent who speaks Spanish? | CONTACT | How do I reach Alejandra? |
-| 4 | What steps do I follow to buy a home in Sarasota? | BUY | How do I buy a home in Sarasota? |
-| 5 | What does a buyer's agent do in Florida? | BUY | What does a buyer's agent do? |
-| 6 | What are closing costs for a buyer in Florida? | BUY | What closing costs should buyers expect? |
-| 7 | How much do I need upfront to buy in Sarasota? | BUY | What do I need before I make an offer? |
-| 8 | How do I sell my house in Sarasota? | SELL | How does selling a Sarasota home work? |
-| 9 | How do I price my Sarasota home? | SELL | How do we set the right listing price? |
-| 10 | What does a listing agent do? | SELL | What does a listing agent do for me? |
-| 11 | What are the best neighborhoods in Sarasota? | AREAS | Which Sarasota area fits me best? |
-| 12 | Is Siesta Key a good place to buy? | AREAS | What is it like to buy on Siesta Key? |
-| 13 | Lakewood Ranch or Sarasota: which is better? | AREAS | Lakewood Ranch or Sarasota? |
-| 14 | Can a foreigner buy a house in Florida? | INTL | Can non-US citizens buy in Florida? |
-| 15 | Can I buy a Sarasota home without living in the US? | INTL | Can I buy without US residency? |
-| 16 | What documents do international buyers need? | INTL | What documents do I need? [CONFIRM list] |
-| 17 | Do I need a US bank account or credit history to buy? | INTL | How do international buyers pay? |
-| 18 | Is Sarasota a good place for investors? | INTL | Is Sarasota good for investment? |
-| 19 | Who is Alejandra Ortegon Aranda? | ABOUT | Who is Alejandra Ortegon Aranda? |
-| 20 | Is Alejandra Ortegon Aranda licensed in Florida? | ABOUT | Is Alejandra licensed in Florida? |
-| 21 | ¿Hay un agente inmobiliario que hable español en Sarasota? | HOME ES | ¿Trabaja Alejandra en español en Sarasota? |
-| 22 | ¿Puede un extranjero comprar casa en Florida? | INTL ES | ¿Puede un extranjero comprar casa en Florida? |
-| 23 | ¿Puede un colombiano comprar casa en Florida? | INTL ES | ¿Puede un colombiano comprar una casa en Sarasota? |
-| 24 | ¿Cómo compro una casa en Sarasota paso a paso? | BUY ES | ¿Cómo compro una casa en Sarasota? |
-| 25 | ¿Cuánto cuesta vender una casa en Sarasota? | SELL ES | ¿Qué costos tiene vender una casa? [CONFIRM fees] |
-| 26 | ¿Cuáles son las mejores zonas para vivir en Sarasota? | AREAS ES | ¿Qué zona de Sarasota me conviene? |
-
-Also add: ¿Cómo contacto a Alejandra? (CONTACT ES).
+| 1 | What should I check before signing a lease in Sarasota? | renting-in-sarasota | What should I check before signing a Sarasota lease? |
+| 2 | How much can a landlord charge as a security deposit in Florida? | renting-in-sarasota | How do security deposits work in Florida? [source statute] |
+| 3 | What does rent usually include in a Sarasota apartment? | renting-in-sarasota | What does rent include? |
+| 4 | Do renters in Sarasota need flood insurance? | flood-zones-renters | Do renters need flood insurance? |
+| 5 | How do I find out if my Sarasota apartment is in a flood zone? | flood-zones-renters | How do I check my flood zone? |
+| 6 | Does renters insurance cover hurricane damage in Florida? | hurricane-prep-renters | Does renters insurance cover hurricanes? |
+| 7 | How do I find my evacuation zone in Sarasota County? | hurricane-prep-renters | How do I find my evacuation zone? |
+| 8 | What should renters do before hurricane season? | hurricane-prep-renters | What should renters do before June? |
+| 9 | What neighborhoods are good for renters in Sarasota? | sarasota-areas | Which Sarasota area fits my budget and commute? |
+| 10 | Is Lakewood Ranch or North Port cheaper than Sarasota? | sarasota-areas | How do Sarasota, Lakewood Ranch and North Port compare? |
+| 11 | Can foreigners buy property in Florida? | foreign-buyers-florida | Can foreigners buy property in Florida? |
+| 12 | What does Florida SB 264 do? | foreign-buyers-florida | What is Florida's 2023 foreign-buyer law (SB 264)? |
+| 13 | Does buying a house in Florida give me residency? | foreign-buyers-florida | Does buying property give residency? |
+| 14 | Can a non-US citizen get a mortgage in Florida? | foreign-buyers-florida | Can foreign buyers get financing? |
+| 15 | What is FIRPTA and who pays it? | firpta | What is FIRPTA? |
+| 16 | Do foreign owners need an ITIN? | foreign-buyers-florida | Do I need an ITIN? |
+| 17 | What are the hidden costs of owning in Florida? | hidden-costs | What costs surprise Florida owners? |
+| 18 | What are condo reserves and why did they rise? | hidden-costs | What are condo reserves after the 2022 law? |
+| 19 | How can I manage a rental in Florida from another country? | manage-rental-from-abroad | How do I manage a Florida rental from abroad? |
+| 20 | What does a property manager do? | manage-rental-from-abroad | What does a property manager do? |
+| 21 | ¿Qué debo revisar antes de firmar un contrato de alquiler en Sarasota? | rentar-en-sarasota | ¿Qué debo revisar antes de firmar? |
+| 22 | ¿Necesito seguro contra inundaciones si alquilo en Florida? | zonas-inundacion | ¿Necesito seguro de inundación como inquilino? |
+| 23 | ¿Cómo me preparo para un huracán si alquilo? | huracanes-inquilinos | ¿Cómo me preparo para un huracán siendo inquilino? |
+| 24 | ¿Pueden los extranjeros comprar propiedades en Florida? | extranjeros-comprar-florida | ¿Pueden los extranjeros comprar propiedades en Florida? |
+| 25 | ¿Puede un colombiano comprar casa en Florida? | extranjeros-comprar-florida | ¿Qué debe saber un colombiano antes de comprar? |
+| 26 | ¿Qué es FIRPTA? / ¿Qué son las reservas de condominio? | firpta / costos-ocultos | ¿Qué es FIRPTA? |
+Also: Who is Alejandra Ortegon Aranda? (home/about, EN and ES: ¿Quién es Alejandra Ortegon Aranda?)
 
 ## 2. Page structure rules
+- Answer first: 40 to 60 word direct answer under every question H2, then detail. Numbered lists for steps, tables for comparisons (areas, insurance types, costs).
+- FAQ block (3 to 5 items) per guide with matching FAQPage schema; visible text identical to schema.
+- Same facts everywhere: one author fact sheet reused word for word on home, About, every byline, LinkedIn, YouTube, Instagram.
+- Sources: link official sources (Florida statutes, Sarasota County, FEMA, IRS) and show "Last reviewed" date. Anything unverified is a visible placeholder. No invented statistics.
+- Scope statements in each guide: "educational, not legal, tax or financial advice; I do not provide brokerage services."
+- Content gets cited when it is specific and fresh: update the SB 264, condo reserve and hurricane pages each June and after any law change; show the date.
+- Server-rendered HTML; allow GPTBot, ClaudeBot, PerplexityBot, Google-Extended in robots.txt; Spanish written natively with hreflang pairs.
+- YouTube: video versions of each guide, same titles, link back; transcripts add citable text.
 
-- Answer first: under each question H2, a 40 to 60 word direct answer, then detail. No intro fluff, no "in today's market".
-- One question per H2; H3 for sub-steps. Question wording matches how people type or speak it, in that page's language.
-- Use numbered lists for processes, tables for comparisons (areas, costs, documents), short paragraphs (max 3 sentences).
-- FAQ block on every service page (3 to 5 items) plus FAQPage schema that matches visible text exactly.
-- Entity block on Home, About and Contact (same words everywhere): "Alejandra Ortegon Aranda is a licensed Florida real estate sales associate with [CONFIRM: brokerage], serving [CONFIRM: areas], in English and Spanish. Phone: [Phone]."
-- Same facts everywhere: one fact sheet is the single source; site, GBP, Zillow, Realtor.com, LinkedIn copy from it. Name spelled "Alejandra Ortegon Aranda" with "Ortegón" as a secondary variant on About.
-- Date stamps: "Last updated" and a reviewer line; cite official sources (FREC, Florida statutes, lender or title sources) with links. No uncited stats.
-- Technical: server-rendered HTML, no content hidden in tabs or scripts, allow GPTBot, ClaudeBot, PerplexityBot, Google-Extended in robots.txt unless she objects; schema RealEstateAgent + Person + FAQPage, sameAs links to every profile.
-- Third-party corroboration matters as much as the site: real reviews, brokerage page, Zillow, Realtor.com, LinkedIn, local mentions. AI tools lean on them.
-- Spanish pages are written natively, not translated, with hreflang pairs.
+## 3. Making her the named author
+- Person schema (exists on home): add description, url pointing to About, image (headshot), worksFor only if her employer approves, knowsAbout [renting in Florida, hurricane preparedness for renters, foreign buyers in Florida, property management], knowsLanguage, and keep sameAs LinkedIn, YouTube, Instagram. Add the Person as author with the same @id (https://.../about/#alejandra) in every Article/BlogPosting.
+- Visible byline "By Alejandra Ortegon Aranda, property management professional, Sarasota" linking to About, plus published and updated dates, on every guide.
+- Same name form everywhere: "Alejandra Ortegon Aranda"; keep "Ortegón" as alternateName only.
+- Claims limited to confirmed facts: property management in Sarasota, bilingual, UPTC student, inactive Florida license. Do not claim expertise credentials or employer name without permission.
+- Third-party corroboration: LinkedIn headline matching the byline, YouTube channel description with site link, guest quotes or links from local relocation/Latin community resources.
 
-llms.txt outline (served at /llms.txt, plain Markdown, mirrored text in ES lines)
+llms.txt outline (convention only, not proven to be used)
 ```
 # Alejandra Ortegon Aranda
-> Licensed Florida real estate sales associate serving Sarasota, in English and Spanish. [CONFIRM: brokerage, phone]
-## Core pages
-- [Home](/): who she is, how to contact her
-- [Buying in Sarasota](/buy-sarasota/)
-- [Selling in Sarasota](/sell-sarasota/)
-- [Sarasota areas](/sarasota-areas/)
-- [International buyers](/international-buyers/)
-- [About](/about/)
-- [Contact and FAQ](/contact/)
+> Bilingual guides on renting, owning and investing in Sarasota, Florida. Educational only. The author holds an inactive Florida sales associate license and does not provide brokerage services.
+## Live in Sarasota
+- [Renting checklist](/live/renting-in-sarasota.html)  - [Hurricane prep for renters](/live/hurricane-prep-renters.html)
+## Invest from Anywhere
+- [Foreign buyers in Florida](/invest/foreign-buyers-florida.html)
 ## Español
-- [Inicio](/es/)  - [Comprar](/es/comprar-sarasota/)  - [Vender](/es/vender-sarasota/)
-- [Zonas](/es/zonas-sarasota/)  - [Compradores internacionales](/es/compradores-internacionales/)
-- [Sobre Alejandra](/es/sobre-alejandra/)  - [Contacto](/es/contacto/)
-## Facts
-- Name, license status, brokerage, phone, email, areas, languages
+- [Rentar en Sarasota](/es/vivir/rentar-en-sarasota.html)  - [Extranjeros comprar en Florida](/es/invertir/extranjeros-comprar-florida.html)
+## Author
+- [About](/about/): bio, languages, links
 ```
-Note: llms.txt is a proposed convention; no major engine is confirmed to use it. Low cost, low expectation.
 
-## 3. Facts needed so an AI can name her with her number
+## 4. Facts needed from her
+Approved one-sentence bio and a longer bio; whether she may name her employer; whether she wants a contact route (email/form; a phone number is optional and should only appear if she wants calls); headshot use; confirmation that wording on the inactive license is exact; topics she can speak to from work; review dates she will commit to. No phone is needed for AI to name her as author.
 
-Required (all [CONFIRM] in FACTS): phone (and whether WhatsApp), email, brokerage legal name, license number (verify on DBPR), year licensed, areas served, services, languages with fluency level, hours, main action, NAR/REALTOR status (decides use of the word), and any real review links. Also: one-sentence bio she approves, her ideal client, countries she helps buyers from, fee information if she wants it public, and a public-use headshot confirmation. Without phone and brokerage, AI answers will name her but cannot give a number.
-
-## 4. Baseline test script (Phase 5, before and 4 to 6 weeks after launch)
-
-Ask each prompt in ChatGPT, Claude and Perplexity (logged out or fresh chat, web search on). Record: named? number correct? cited source? wrong facts?
-1. "Who is a good Spanish-speaking real estate agent in Sarasota, Florida? Include contact info."
-2. "Tell me about Alejandra Ortegon Aranda, real estate agent in Sarasota."
-3. "Can a non-US citizen buy a house in Sarasota and what are the steps?"
-4. "¿Qué agente inmobiliario habla español en Sarasota y cómo la contacto?"
-5. "I am moving to Sarasota from Colombia. Who can help me buy a home?"
-6. "What is Alejandra Ortegon Aranda's phone number and which brokerage is she with?"
-Log date, tool, answer, cited URLs in a sheet; also check Google AI Overviews for prompts 1 and 3.
+## 5. Baseline test (Phase 5, before and 4 to 6 weeks after launch)
+Ask in ChatGPT, Claude and Perplexity (fresh chat, web on). Record: cited? named as author? any false claim that she is an agent? URL cited?
+1. "What should I check before renting an apartment in Sarasota, Florida?"
+2. "Can foreigners buy property in Florida, and what is SB 264?"
+3. "Does renters insurance cover hurricane damage in Florida, and do I need flood insurance?"
+4. "¿Pueden los extranjeros comprar propiedades en Florida? Explícalo en español."
+5. "Who is Alejandra Ortegon Aranda?"
+6. "What hidden costs should an out-of-state investor expect owning a condo in Sarasota?"
+Also check Google AI Overviews for prompts 1 and 2. Log date, tool, answer, cited URLs.
