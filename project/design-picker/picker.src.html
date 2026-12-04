@@ -1,0 +1,444 @@
+<title>Sarasota Design Picker</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible:wght@400;700&family=Instrument+Sans:wght@400..700&family=Instrument+Serif:ital@0;1&family=Newsreader:opsz,wght@6..72,400..700&family=Public+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a working tool for one person choosing a look
+   IDEA a paint-chip and sample-board table: pick chips on the left, see her real homepage change on the right
+   PICTURE the live homepage preview with a drawn Gulf Coast scene (sky, water, a Sarasota mid-century roofline, palms)
+   COLOUR picker chrome stays neutral ink on white; the preview carries the chosen palette
+   TYPE picker in system sans; preview uses the chosen pair
+   LAYOUT laptop: sticky chip column left, preview right; phone: chips first, then preview, phone frame on by default */
+:root{color-scheme:light dark;--pb:light-dark(#ffffff,#121416);--pp:light-dark(#f2f3f4,#1b1e21);--pi:light-dark(#15181b,#eceef0);--pm:light-dark(#545b63,#a9b0b7);--pl:light-dark(#d9dcdf,#33383d);--pa:light-dark(#0b57d0,#8ab4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--pb);color:var(--pi);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.app{display:grid;gap:0}
+@media(min-width:1000px){.app{grid-template-columns:350px minmax(0,1fr)}.ctl{position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid var(--pl)}}
+.ctl{background:var(--pp);padding:20px max(16px,env(safe-area-inset-left,0px)) 28px max(16px,env(safe-area-inset-left,0px))}
+.ctl h1{font-size:22px;line-height:1.2;margin:0 0 4px}
+.ctl .sub{color:var(--pm);margin:0 0 16px;font-size:15px}
+fieldset{border:0;margin:0 0 18px;padding:0}
+legend{font-weight:700;font-size:15px;margin-bottom:8px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip>span{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border:1px solid var(--pl);border-radius:10px;background:var(--pb);font-size:15px;line-height:1.25}
+.chip input:checked+span{border-color:var(--pi);box-shadow:inset 0 0 0 1px var(--pi);font-weight:650}
+.chip input:focus-visible+span{outline:3px solid var(--pa);outline-offset:2px}
+.chip.wide{flex:1 1 100%}
+.chip.wide span{display:block}
+.chip small{display:block;color:var(--pm);font-weight:400;font-size:13.5px;margin-top:2px}
+.sw{display:inline-flex;border-radius:6px;overflow:hidden;border:1px solid var(--pl);flex:none}
+.sw i{width:14px;height:22px;display:block}
+.tog{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:6px 0;font-size:15px;cursor:pointer}
+.tog input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--pi)}
+.tog small{display:block;color:var(--pm);font-size:13.5px}
+.meas{width:100%;border-collapse:collapse;font-size:14px;margin-top:4px}
+.meas td{padding:5px 0;border-bottom:1px solid var(--pl)}
+.meas td:nth-child(2){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:8px}
+.ok{color:light-dark(#0a6b2d,#7ddc9c);font-weight:700}.bad{color:light-dark(#b3261e,#ff8a80);font-weight:700}
+.pbtn{min-height:48px;padding:10px 18px;border-radius:10px;border:1px solid var(--pi);background:var(--pi);color:var(--pb);font:600 16px system-ui,sans-serif;cursor:pointer}
+.pbtn:focus-visible,.vbtn:focus-visible{outline:3px solid var(--pa);outline-offset:2px}
+#out{width:100%;min-height:150px;margin-top:10px;font:14px/1.45 ui-monospace,Menlo,monospace;border:1px solid var(--pl);border-radius:8px;padding:10px;background:var(--pb);color:var(--pi)}
+#copied{font-size:14px;color:var(--pm);margin-left:8px}
+.main{padding:16px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.vbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.vbar p{margin:0;color:var(--pm);font-size:14px;flex:1 1 280px}
+.vbtn{min-height:44px;padding:8px 14px;border:1px solid var(--pl);border-radius:10px;background:var(--pb);color:var(--pi);font:600 15px system-ui,sans-serif;cursor:pointer}
+.vbtn[aria-pressed=true]{background:var(--pi);color:var(--pb);border-color:var(--pi)}
+.stage{margin-inline:auto;border:1px solid var(--pl);border-radius:14px;overflow:clip;transition:max-width .3s}
+.cq{container-type:inline-size;container-name:site}
+.stage.phone{max-width:390px}
+.insp h2{font-size:20px;margin:36px 0 6px}
+.insp>p{color:var(--pm);margin:0 0 12px;max-width:70ch}
+.insp ol{list-style:none;margin:0;padding:0;display:grid;gap:0;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));border-top:1px solid var(--pl)}
+.insp li{padding:12px 12px 12px 0;border-bottom:1px solid var(--pl)}
+.insp a{color:var(--pa);font-weight:650}
+.insp li p{margin:2px 0 0;font-size:15px}
+
+/* ---------- the preview site ---------- */
+#site{--fd:'Newsreader',Georgia,serif;--fb:'Public Sans',system-ui,sans-serif;--fdw:600;--wd:100;--hs:1;background:var(--bg);color:var(--ink);font:18px/1.6 var(--fb);color-scheme:light}
+#site.dark{color-scheme:dark}
+#site h1,#site h2,#site h3,#site .bq{font-family:var(--fd);font-weight:var(--fdw);font-variation-settings:'wdth' var(--wd);letter-spacing:-.02em;line-height:1.05;margin:0}
+#site a{color:inherit}
+#site :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.w{padding-inline:clamp(16px,5%,64px)}
+.in{max-width:1240px;margin-inline:auto}
+.nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;min-height:64px;padding-block:8px;background:var(--bg);border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.lang,.menu{flex:none;white-space:nowrap}
+.brand{flex:0 1 auto;display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;min-height:48px}
+.mono{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--onacc);font:700 15px/1 var(--fb);flex:none}
+.links{display:none;gap:4px;margin-left:auto}
+.links a,.lang{display:inline-flex;align-items:center;min-height:48px;padding-inline:12px;text-decoration:none;font-size:16px;border-radius:999px}
+.links a:hover,.lang:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.lang{margin-left:auto;font-weight:700;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);cursor:pointer;background:none;color:inherit;font-family:var(--fb)}
+.menu{min-height:48px;min-width:48px;padding-inline:14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);background:none;color:inherit;font:600 16px var(--fb)}
+@container site (min-width:820px){#site:not([data-nav=minimal]) .links{display:flex}#site:not([data-nav=minimal]) .lang{margin-left:0}#site:not([data-nav=minimal]) .menu{display:none}}
+#site[data-nav=float] .nav{top:10px;margin:10px clamp(10px,3cqi,40px) 0;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-radius:999px;padding-inline:8px 10px;box-shadow:0 6px 24px color-mix(in srgb,var(--ink) 12%,transparent)}
+#site.glass .nav{background:color-mix(in srgb,var(--bg) 70%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
+#site[data-nav=float] .bn,#site[data-nav=minimal] .bn{font-size:16px}
+#site[data-nav=float] .hero{margin-top:-74px}
+#site[data-nav=float]:not([data-hero=scene]) .hero{padding-top:110px}
+/* hero */
+.hero{position:relative;display:grid;gap:28px;padding-block:clamp(40px,7cqi,96px)}
+.hero h1{font-size:calc(clamp(2.3rem,7cqi,5rem)*var(--hs));max-width:18ch}
+#site.big .hero h1{font-size:calc(clamp(3rem,11cqi,9.5rem)*var(--hs));max-width:14ch}
+.kick{margin:0 0 18px;font-weight:600;font-size:16px;color:var(--muted)}
+.twin{display:none;font-family:var(--fd);font-size:calc(clamp(1.3rem,3.4cqi,2.3rem)*var(--hs));line-height:1.15;color:var(--muted);margin:14px 0 0;max-width:30ch}
+#site[data-dir=c] .twin{display:block}
+.lede{font-size:clamp(18px,1.6cqi,21px);max-width:58ch;margin:22px 0 0}
+.ctas{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:12px 22px;border-radius:999px;background:var(--accent);color:var(--onacc)!important;text-decoration:none;font-weight:700}
+.btn:hover{filter:brightness(1.08)}
+.tl{display:inline-flex;align-items:center;min-height:48px;font-weight:700;text-underline-offset:5px}
+.portrait,.scene{display:none;margin:0}
+.portrait{position:relative;align-self:end}
+.portrait img{display:block;width:100%;max-width:420px;aspect-ratio:4/5;object-fit:cover;border-radius:18px;position:relative}
+.portrait::before{content:"";position:absolute;inset:28px -14px -14px 28px;background:var(--band);border-radius:18px;max-width:420px}
+#site[data-hero=split] .portrait{display:block}
+@container site (min-width:760px){#site[data-hero=split] .hero{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center}#site[data-hero=statement] .hero .low{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}#site[data-hero=statement] .lede{margin-top:0}}
+#site[data-hero=statement] .hero h1{max-width:none}
+#site[data-hero=statement] .low{margin-top:34px}
+#site[data-hero=split] .hero h1{font-size:calc(clamp(2.3rem,5.4cqi,4.4rem)*var(--hs))}
+#site.big[data-hero=split] .hero h1{font-size:calc(clamp(2.8rem,7.5cqi,6.4rem)*var(--hs))}
+#site[data-hero=scene] .hero{min-height:clamp(560px,62cqi,820px);align-content:end;padding-top:120px}
+#site[data-hero=scene] .scene{display:block;position:absolute;inset:0;overflow:hidden}
+.scene svg,.plx-img svg,.c-img svg,.st-pic svg{display:block;width:100%;height:100%}
+#site[data-hero=scene] .copy{position:relative;background:var(--surface);border-radius:20px;padding:clamp(20px,3.4cqi,40px);max-width:760px}
+#site[data-hero=scene] .copy{margin-left:0}
+@container site (max-width:480px){.bn{font-size:15px;line-height:1.2}#site[data-nav=float] .nav{border-radius:26px}.lang,.menu{padding-inline:10px}}
+#site.frost[data-hero=scene] .copy{background:color-mix(in srgb,var(--surface) 78%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3)}
+#site[data-hero=scene] .kick{color:var(--ink)}
+/* sections */
+.sec{padding-block:clamp(48px,8%,104px)}
+.sh{display:grid;gap:12px;margin-bottom:clamp(24px,4cqi,48px)}
+.sh h2{font-size:clamp(2rem,4.6cqi,3.4rem);max-width:20ch}
+.sh p{margin:0;max-width:52ch;color:var(--muted)}
+.sh .twin2{display:none;font-family:var(--fd);color:var(--muted);font-size:clamp(1.2rem,2.4cqi,1.7rem);line-height:1.2}
+#site[data-dir=c] .sh .twin2{display:block}
+@container site (min-width:760px){#site[data-dir=a] .sh{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;border-top:2px solid var(--ink);padding-top:22px}}
+/* cards */
+.cards{list-style:none;margin:0;padding:0;display:grid;gap:20px}
+.card{position:relative;display:grid;gap:10px}
+.card h3{font-size:clamp(1.5rem,2.6cqi,2rem)}
+.card h3 a{text-decoration:none}
+.card h3 a::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.card p{margin:0}
+.tag{font-weight:700;font-size:16px;color:var(--accent)}
+.go{font-weight:700;text-decoration:underline;text-underline-offset:5px}
+.c-img{display:none;overflow:hidden;border-radius:14px;aspect-ratio:16/10;background:var(--bg)}
+.c-img svg{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+#site[data-card=rows] .cards{gap:0;border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+#site[data-card=rows] .card{padding-block:24px;border-bottom:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+@container site (min-width:760px){#site[data-card=rows] .card{grid-template-columns:150px minmax(0,1.2fr) minmax(0,1fr) auto;gap:28px;align-items:baseline}#site[data-card=image] .cards,#site[data-card=tiles] .cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#site[data-card=image] .c-img{display:block}
+#site[data-card=image] .card{border-radius:14px}
+#site.ease[data-card=image] .card:is(:hover,:focus-within) .c-img svg{transform:scale(1.06)}
+#site[data-card=tiles] .card{background:var(--surface);border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);border-radius:16px;padding:24px;align-content:start}
+#site[data-card=tiles] .tag{display:inline-block;justify-self:start;padding:4px 12px;border-radius:999px;background:var(--band);color:var(--bandink)}
+/* direction bands */
+#site[data-dir=b] .guides{background:var(--band);color:var(--bandink)}
+#site[data-dir=b] .guides .sh p,#site[data-dir=b] .guides .tag{color:var(--bandink)}
+#site[data-dir=b] .louvre{display:block}
+.louvre{display:none;height:28px;background:repeating-linear-gradient(90deg,var(--accent) 0 10px,transparent 10px 22px);opacity:.9}
+#site[data-dir=c] .guides{background:var(--surface)}
+/* story */
+.story{display:none}
+#site.pin .story{display:block}
+.st-grid{display:grid;gap:28px}
+.st-pic{position:sticky;top:84px;height:min(56cqi,380px);border-radius:18px;overflow:hidden;background:var(--band);z-index:1}
+.st-steps{list-style:none;margin:0;padding:0;display:grid;gap:min(30vh,220px);padding-block:8px 80px}
+.st-steps li{max-width:46ch;border-left:4px solid color-mix(in srgb,var(--ink) 15%,transparent);padding-left:18px;transition:border-color .4s}
+.st-steps li.on{border-left-color:var(--accent)}
+.st-steps h3{font-size:clamp(1.5rem,3cqi,2.2rem);margin-bottom:10px}
+.st-steps p{margin:0}
+@container site (min-width:760px){.st-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}.st-pic{height:min(70vh,520px)}}
+.hl{transition:opacity .4s;opacity:0}
+.st-pic[data-step="0"] .h0,.st-pic[data-step="1"] .h1,.st-pic[data-step="2"] .h2,.st-pic[data-step="3"] .h3{opacity:1}
+/* parallax band */
+.plx{position:relative;min-height:clamp(420px,50cqi,640px);display:grid;align-items:end;padding-block:48px}
+.plx-img{position:absolute;inset:0;overflow:hidden}
+#site.par .plx-img{clip-path:inset(0)}
+#site.par .plx-img .fix{position:fixed;inset:0}
+.bq{position:relative;font-size:clamp(1.9rem,4.6cqi,3.6rem);max-width:20ch;background:var(--surface);color:var(--ink);border-radius:20px;padding:clamp(20px,3cqi,36px);margin:0}
+#site.frost .bq{background:color-mix(in srgb,var(--surface) 78%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.bq cite{display:block;font:600 16px/1.4 var(--fb);letter-spacing:0;margin-top:14px;font-style:normal;color:var(--muted)}
+/* about */
+.about{display:grid;gap:32px}
+.about img{width:min(100%,320px);aspect-ratio:4/5;object-fit:cover;border-radius:18px;display:block}
+.about h2{font-size:clamp(2rem,4.2cqi,3.2rem);margin-bottom:16px}
+.about p{margin:0 0 14px;max-width:60ch}
+.soc{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:8px}
+.soc a{display:inline-flex;align-items:center;min-height:48px;font-weight:700;text-underline-offset:5px}
+@container site (min-width:760px){.about{grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:56px;align-items:center}#site[data-dir=b] .about{grid-template-columns:minmax(0,1fr) minmax(0,320px)}#site[data-dir=b] .about img{order:2}}
+#site[data-dir=a] .about{border-top:2px solid var(--ink);padding-top:40px}
+.foot{background:var(--ink);color:var(--bg);padding-block:44px}
+.foot .fl{display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:18px}
+.foot .fl a{display:inline-flex;align-items:center;min-height:48px;text-underline-offset:5px}
+.foot p{font-size:16px;max-width:80ch;margin:0 0 10px;opacity:.9}
+/* motion */
+#site.motion .rv{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+#site.motion .rv.pre{transform:translateY(18px)}
+@media (prefers-reduced-motion:reduce){#site *,#site *::before{transition:none!important;animation:none!important}#site .rv.pre{transform:none}.stage{transition:none}}
+</style>
+
+<div class="app">
+<aside class="ctl" aria-label="Design choices">
+  <h1>Pick your look</h1>
+  <p class="sub">Your real homepage, live. Click a chip and the preview changes. When you like it, copy your picks at the bottom.</p>
+
+  <fieldset><legend>1. Direction</legend><div class="chips" id="f-dir"></div></fieldset>
+  <fieldset><legend>2. Palette</legend><div class="chips" id="f-pal"></div></fieldset>
+  <fieldset><legend>Measured contrast for this palette</legend>
+    <table class="meas"><tbody id="meas"></tbody></table>
+  </fieldset>
+  <fieldset><legend>3. Font pair</legend><div class="chips" id="f-type"></div></fieldset>
+  <fieldset><legend>4. Hero</legend><div class="chips" id="f-hero"></div></fieldset>
+  <fieldset><legend>5. Navigation</legend><div class="chips" id="f-nav"></div></fieldset>
+  <fieldset><legend>6. Guide cards</legend><div class="chips" id="f-card"></div></fieldset>
+  <fieldset><legend>7. Premium touches (pick one or two)</legend><div id="f-prem"></div></fieldset>
+  <fieldset><legend>8. Send me your picks</legend>
+    <button class="pbtn" id="copy" type="button">Copy my picks</button><span id="copied" role="status"></span>
+    <label for="out" style="display:block;margin-top:10px;font-size:14px;color:var(--pm)">Or select this text and copy it:</label>
+    <textarea id="out" readonly></textarea>
+  </fieldset>
+</aside>
+
+<main class="main">
+  <div class="vbar">
+    <p>Drawn scenes stand in for photos. Before launch we need real Sarasota photos you took or have rights to.</p>
+    <div style="display:flex;gap:8px">
+      <button class="vbtn" id="v-phone" type="button" aria-pressed="false">Phone width</button>
+      <button class="vbtn" id="v-wide" type="button" aria-pressed="true">Full width</button>
+    </div>
+  </div>
+
+  <div class="stage" id="stage">
+  <div id="site" data-dir="a" data-hero="statement" data-nav="bar" data-card="rows" lang="en">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--water1)"/><stop offset="1" stop-color="var(--water2)"/></linearGradient>
+    <symbol id="palm" viewBox="0 0 200 400"><path d="M100 400 C96 300 92 200 112 110" fill="none" stroke="var(--roof)" stroke-width="12" stroke-linecap="round"/><g fill="var(--roof)"><path d="M112 110 C70 80 30 90 4 130 C40 104 76 104 112 118Z"/><path d="M112 110 C150 76 186 84 198 124 C170 100 140 102 112 118Z"/><path d="M112 110 C96 60 60 38 22 46 C62 58 90 80 108 116Z"/><path d="M112 110 C130 58 166 40 196 56 C160 62 134 84 116 116Z"/><path d="M112 110 C112 70 104 40 86 16 C114 36 124 70 118 112Z"/></g></symbol>
+    <symbol id="gulf" viewBox="0 0 1600 900">
+      <rect width="1600" height="900" fill="url(#sky)"/>
+      <circle cx="520" cy="470" r="120" fill="var(--sun)"/>
+      <path d="M0 560 C300 540 560 552 820 548 C1080 544 1320 540 1600 556 V900 H0Z" fill="var(--water2)" opacity=".6"/>
+      <rect y="575" width="1600" height="325" fill="url(#sea)"/>
+      <g fill="var(--sun)" opacity=".55"><rect x="420" y="600" width="200" height="6" rx="3"/><rect x="450" y="630" width="140" height="6" rx="3"/><rect x="470" y="662" width="100" height="5" rx="3"/><rect x="490" y="694" width="60" height="5" rx="3"/></g>
+      <g><rect x="860" y="430" width="520" height="150" fill="var(--surface)" opacity=".92"/><rect x="800" y="408" width="660" height="24" fill="var(--roof)"/><rect x="900" y="450" width="300" height="110" fill="var(--sky2)" opacity=".85"/><g fill="var(--roof)"><rect x="960" y="450" width="6" height="110"/><rect x="1030" y="450" width="6" height="110"/><rect x="1100" y="450" width="6" height="110"/><rect x="1230" y="450" width="80" height="130"/><rect x="830" y="432" width="8" height="148"/><rect x="1430" y="432" width="8" height="148"/></g><rect x="780" y="578" width="720" height="14" fill="var(--roof)" opacity=".9"/></g>
+      <use href="#palm" x="1300" y="160" width="220" height="440"/><use href="#palm" x="680" y="250" width="160" height="340"/><use href="#palm" x="1440" y="230" width="170" height="360"/>
+    </symbol>
+  </defs>
+</svg>
+    <header class="nav w cq">
+      <a class="brand" href="#site"><span class="mono" aria-hidden="true">AO</span><span class="bn">Alejandra Ortegon Aranda</span></a>
+      <nav class="links" aria-label="Main"><a href="#site" data-k="n1">Live in Sarasota</a><a href="#site" data-k="n2">Invest from Anywhere</a><a href="#about" data-k="n3">About</a></nav>
+      <button class="lang" type="button" id="langbtn" data-k="lang">Español</button>
+      <button class="menu" type="button" data-k="menu">Menu</button>
+    </header>
+
+    <div class="cq"><section class="hero w">
+      <div class="scene" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><use href="#gulf"/></svg></div>
+      <div class="copy in rv" style="width:100%">
+        <p class="kick" data-k="kick">Sarasota, Florida, in English and Español</p>
+        <h1 data-k="h1">Clear answers about living, owning and investing on Florida's Gulf Coast.</h1>
+        <p class="twin" lang="es">Respuestas claras para vivir, comprar e invertir en la costa del Golfo de Florida.</p>
+        <div class="low">
+          <p class="lede" data-k="lede">I'm Alejandra Ortegon Aranda. I work in apartment property management in Sarasota and write plain-language guides for renters, homeowners and investors, whether you're moving from Ohio, Bogotá or anywhere in between.</p>
+          <div class="ctas"><a class="btn" href="#guides" data-k="cta">Start with the renter's guide</a><a class="tl" href="#guides" data-k="cta2">For investors</a></div>
+        </div>
+      </div>
+      <figure class="portrait"><img src="__HEADSHOT__" alt="Alejandra Ortegon Aranda" width="360" height="450"></figure>
+    </section></div>
+
+    <div class="louvre" aria-hidden="true"></div>
+
+    <section class="sec guides w cq" id="guides">
+      <div class="in">
+        <div class="sh rv"><div><h2 data-k="gh">Start with the question you have</h2><p class="twin2" lang="es">Empieza con la pregunta que tienes</p></div><p data-k="gp">Three guides are ready in English and Spanish. More are on the way.</p></div>
+        <ol class="cards">
+          <li class="card rv"><div class="c-img" aria-hidden="true"><svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="var(--bg)"/><rect x="120" y="40" width="160" height="210" rx="6" fill="var(--accent)"/><rect x="138" y="58" width="124" height="192" fill="var(--surface)"/><circle cx="242" cy="160" r="9" fill="var(--accent)"/><g fill="none" stroke="var(--ink)" stroke-width="10" stroke-linecap="round"><circle cx="300" cy="190" r="22"/><path d="M282 205 L230 245"/></g></svg></div><p class="tag" data-k="t1">Renting</p><h3><a href="#guides" data-k="g1">Renting in Sarasota: a checklist before you sign</a></h3><p data-k="s1">Flood zones, what rent includes, security deposits under Florida law, and the questions to ask a landlord.</p><span class="go" data-k="read">Read the guide</span></li>
+          <li class="card rv"><div class="c-img" aria-hidden="true"><svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="var(--sky2)"/><g fill="none" stroke="var(--surface)" stroke-width="16" stroke-linecap="round"><path d="M200 125 m-90 0 a90 90 0 0 1 150 -60"/><path d="M200 125 m90 0 a90 90 0 0 1 -150 60"/><path d="M200 125 m-50 -10 a52 52 0 0 1 90 -20"/><path d="M200 125 m50 10 a52 52 0 0 1 -90 20"/></g><circle cx="200" cy="125" r="16" fill="var(--accent)"/></svg></div><p class="tag" data-k="t2">Hurricanes</p><h3><a href="#guides" data-k="g2">Hurricane season for renters</a></h3><p data-k="s2">Renter's insurance vs. flood coverage, your evacuation zone, and what to ask your landlord before June.</p><span class="go" data-k="read">Read the guide</span></li>
+          <li class="card rv"><div class="c-img" aria-hidden="true"><svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="var(--bg)"/><rect x="70" y="50" width="130" height="170" rx="10" fill="var(--accent)"/><circle cx="135" cy="120" r="30" fill="none" stroke="var(--onacc)" stroke-width="6"/><path d="M105 120h60M135 90v60" stroke="var(--onacc)" stroke-width="4"/><path d="M230 230V140l70-50 70 50v90z" fill="var(--surface)"/><rect x="285" y="175" width="30" height="55" fill="var(--ink)"/></svg></div><p class="tag" data-k="t3">Foreign buyers</p><h3><a href="#guides" data-k="g3">Can foreigners buy property in Florida? What to know first</a></h3><p data-k="s3">Florida's 2023 foreign-buyer law, FIRPTA, ITINs, financing and why buying doesn't give residency.</p><span class="go" data-k="read">Read the guide</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec story w cq" aria-labelledby="sth">
+      <div class="in">
+        <div class="sh"><h2 id="sth" data-k="sth">Before you sign a lease in Sarasota</h2><p data-k="stp">Four checks from the renter's guide. Scroll through them.</p></div>
+        <div class="st-grid">
+          <div class="st-pic" id="stpic" data-step="0" aria-hidden="true"><svg viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice">
+            <rect width="600" height="500" fill="var(--sky1)"/><rect y="330" width="600" height="170" fill="var(--water1)"/>
+            <rect class="hl h0" y="300" width="600" height="60" fill="var(--accent)" opacity="0"/>
+            <rect x="150" y="190" width="300" height="150" fill="var(--surface)"/><rect x="110" y="170" width="380" height="22" fill="var(--roof)"/>
+            <rect x="190" y="230" width="70" height="110" fill="var(--ink)"/><rect x="300" y="225" width="110" height="60" fill="var(--sky2)"/>
+            <g class="hl h1"><circle cx="470" cy="110" r="38" fill="var(--accent)"/><path d="M455 110h30M470 95v30" stroke="var(--onacc)" stroke-width="6"/></g>
+            <g class="hl h2"><rect x="60" y="60" width="140" height="90" rx="10" fill="var(--accent)"/><text x="130" y="118" text-anchor="middle" font-size="40" font-weight="700" fill="var(--onacc)">$</text></g>
+            <g class="hl h3"><path d="M300 225h110M300 245h110M300 265h110" stroke="var(--accent)" stroke-width="8"/></g>
+          </svg></div>
+          <ol class="st-steps" id="steps">
+            <li class="on" data-s="0"><h3 data-k="st1">Check the flood zone</h3><p data-k="sp1">Look up the address on the flood map before you fall for the view.</p></li>
+            <li data-s="1"><h3 data-k="st2">Ask what rent includes</h3><p data-k="sp2">Water, trash, pest control, parking and amenity fees can change the real monthly cost.</p></li>
+            <li data-s="2"><h3 data-k="st3">Know the deposit rules</h3><p data-k="sp3">Florida law sets how a landlord holds and returns a security deposit. The guide explains it.</p></li>
+            <li data-s="3"><h3 data-k="st4">Ask about the hurricane plan</h3><p data-k="sp4">Who puts up shutters, and what happens to the lease if the unit is damaged?</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="plx w" aria-label="Quote">
+      <div class="plx-img" aria-hidden="true"><div class="fix"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><use href="#gulf"/></svg></div></div>
+      <div class="in cq" style="width:100%"><blockquote class="bq rv"><span data-k="q">Good answers shouldn't depend on which language you speak.</span><cite>Alejandra Ortegon Aranda</cite></blockquote></div>
+    </section>
+
+    <section class="sec w cq" id="about">
+      <div class="in about rv">
+        <img src="__HEADSHOT__" alt="Alejandra Ortegon Aranda" width="360" height="450" loading="lazy">
+        <div><h2 data-k="ah">About me</h2>
+        <p data-k="ap1">I'm bilingual (English and Spanish), based in Sarasota, Florida, and I work in multifamily property management for a Gulf Coast apartment company.</p>
+        <p data-k="ap2">Born in Colombia, I spend my days helping residents and owners understand leases, maintenance, budgets and hurricane plans, often in both languages.</p>
+        <div class="soc"><a href="https://www.linkedin.com/in/alejandra-ortegon-aranda-4773491a2/">LinkedIn</a><a href="https://www.youtube.com/@ALEJANDRAORTEGONARANDA">YouTube</a><a href="https://www.instagram.com/alejandra_aranda0/">Instagram</a></div></div>
+      </div>
+    </section>
+
+    <footer class="foot w"><div class="in">
+      <div class="fl"><a href="#site" data-k="n1">Live in Sarasota</a><a href="#site" data-k="n2">Invest from Anywhere</a><a href="#about" data-k="n3">About</a></div>
+      <p data-k="disc">This site is for educational purposes only and is not legal, tax, financial or immigration advice. Alejandra Ortegon Aranda holds a Florida real estate sales associate license that is currently inactive and does not provide real estate brokerage services. Opinions are her own and not those of her employer. Consult a licensed professional about your situation.</p>
+      <p>© 2026 Alejandra Ortegon Aranda</p>
+    </div></footer>
+  </div>
+  </div>
+
+  <section class="insp" aria-labelledby="ih">
+    <h2 id="ih">Inspiration: what each site does well</h2>
+    <p>Sites a top studio would rate highly, each with one technique worth borrowing. My network here blocks outside websites, so I could not open these links to confirm they load today. I will check every one before Phase 3.</p>
+    <ol id="insp"></ol>
+  </section>
+</main>
+</div>
+
+
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const site=$('#site');
+const PAL={
+ shell:{name:'Shell white',note:'light premium',bg:'#ffffff',surface:'#f2f5f4',ink:'#13202a',muted:'#4a5761',accent:'#0b4f6c',onacc:'#ffffff',band:'#d7e9e6',bandink:'#13202a',sky1:'#f4efe6',sky2:'#bcd9dc',sun:'#f3c98b',water1:'#5f9ea6',water2:'#1e5d6b',roof:'#13202a'},
+ terra:{name:'Terracotta afternoon',note:'warm',bg:'#faf1e7',surface:'#fffaf4',ink:'#2a1a12',muted:'#664737',accent:'#a3401d',onacc:'#ffffff',band:'#eec39c',bandink:'#2a1a12',sky1:'#f7d9b4',sky2:'#eea77a',sun:'#fff1d6',water1:'#c97b5a',water2:'#7a3e2a',roof:'#2a1a12'},
+ modern:{name:'Sarasota Modern',note:'mid-century',bg:'#f7f5ef',surface:'#ffffff',ink:'#1b1b1a',muted:'#4f4d48',accent:'#1d6b58',onacc:'#ffffff',band:'#e9772f',bandink:'#1b1b1a',sky1:'#f6e7c8',sky2:'#9fd0c6',sun:'#e9772f',water1:'#2f8f86',water2:'#14514c',roof:'#1b1b1a'},
+ bougain:{name:'Bougainvillea',note:'warm, bright',bg:'#fff8f6',surface:'#ffffff',ink:'#2b1420',muted:'#674656',accent:'#9c1f5b',onacc:'#ffffff',band:'#f6cbd9',bandink:'#2b1420',sky1:'#ffe9e2',sky2:'#f7b9c8',sun:'#ffd27a',water1:'#6fa7b5',water2:'#2c5e72',roof:'#2b1420'},
+ mangrove:{name:'Mangrove night',note:'dark',dark:1,bg:'#0f2420',surface:'#15302b',ink:'#eef0e6',muted:'#b7c4ba',accent:'#f2b44b',onacc:'#0f2420',band:'#1d4038',bandink:'#eef0e6',sky1:'#1c3a44',sky2:'#3e5b5a',sun:'#f2b44b',water1:'#1d4a4e',water2:'#0b2226',roof:'#07130f'},
+ deep:{name:'Gulf deep',note:'dark, coral',dark:1,bg:'#0e2a3b',surface:'#133a52',ink:'#f5efe6',muted:'#c3cdd3',accent:'#f28c6b',onacc:'#0e2a3b',band:'#18465f',bandink:'#f5efe6',sky1:'#24506a',sky2:'#e98f72',sun:'#ffd0a1',water1:'#1b5c78',water2:'#0a2433',roof:'#081a24'}
+};
+const TYPE={
+ editorial:{name:'Newsreader + Public Sans',note:'editorial, calm',fd:"'Newsreader',Georgia,serif",fb:"'Public Sans',system-ui,sans-serif",w:600,wd:100,hs:1},
+ signage:{name:'Archivo Expanded + Atkinson Hyperlegible',note:'mid-century signage, very readable',fd:"'Archivo',system-ui,sans-serif",fb:"'Atkinson Hyperlegible',system-ui,sans-serif",w:800,wd:120,hs:.9},
+ premium:{name:'Instrument Serif + Instrument Sans',note:'light premium, very large type',fd:"'Instrument Serif',Georgia,serif",fb:"'Instrument Sans',system-ui,sans-serif",w:400,wd:100,hs:1.12}
+};
+const DIR={
+ a:{name:'A. Field Guide',note:'Printed guidebook: big headline, ruled index of guides, no hero photo.',set:{pal:'shell',type:'editorial',hero:'statement',nav:'bar',card:'rows'}},
+ b:{name:'B. Sarasota Modern',note:'Mid-century Sarasota: full scene hero, flat colour bands, louvre stripe.',set:{pal:'modern',type:'signage',hero:'scene',nav:'float',card:'image'}},
+ c:{name:'C. Bilingual Desk',note:'English and Spanish side by side, portrait hero, answer cards.',set:{pal:'bougain',type:'premium',hero:'split',nav:'minimal',card:'tiles'}}
+};
+const HERO={statement:'Statement type',split:'Split with portrait',scene:'Full scene with panel'};
+const NAV={bar:'Classic bar',float:'Floating pill',minimal:'Minimal with menu'};
+const CARD={rows:'Ruled index rows',image:'Picture cards',tiles:'Answer tiles'};
+const PREM=[['big','Very large hero type',''],['glass','See-through menu bar','Blurs the page behind it'],['frost','Frosted panels over pictures','Contrast tested against the darkest and lightest part of the scene'],['par','Fixed-image parallax','Works on iPhone (clip-path, not background-attachment)'],['pin','Pinned scroll story','A picture stays put while four renter checks scroll past'],['ease','Card picture eases on hover or focus','Text never hidden on touch screens'],['motion','Quiet motion cues','Small slide as sections arrive; off if you reduce motion']];
+const INSP=[
+ ['GOV.UK','https://www.gov.uk/','Answer first: each guide page opens with the plain answer, then the detail.'],
+ ['Wirecutter','https://www.nytimes.com/wirecutter/','A short answer box at the top of long guides, then reasons.'],
+ ['Monocle','https://monocle.com/','Confident editorial grid and city-guide voice.'],
+ ['Aesop','https://www.aesop.com/','Calm premium pace: generous type, warm restraint, few colours.'],
+ ['Kinfolk','https://www.kinfolk.com/','Big images with lots of air; sections that breathe.'],
+ ['Stripe Press','https://press.stripe.com/','One signature interaction and beautiful book typography.'],
+ ['Craig Mod','https://craigmod.com/','A writer\'s personal site where the essays are the product.'],
+ ['Apartamento','https://www.apartamentomagazine.com/','Warm, human homes and real-life photography.'],
+ ['Sotheby\'s International Realty','https://www.sothebysrealty.com/','Real estate restraint: large photography, quiet interface.']
+];
+const ES={n1:'Vivir en Sarasota',n2:'Invertir desde cualquier lugar',n3:'Sobre mí',lang:'English',menu:'Menú',kick:'Sarasota, Florida, en español y English',h1:'Respuestas claras para vivir, comprar e invertir en la costa del Golfo de Florida.',lede:'Soy Alejandra Ortegón Aranda. Trabajo en administración de apartamentos en Sarasota y escribo guías sencillas para inquilinos, propietarios e inversionistas, en tu idioma.',cta:'Empieza con la guía para inquilinos',cta2:'Para inversionistas',gh:'Empieza con la pregunta que tienes',gp:'Tres guías ya están listas en español e inglés. Vienen más.',t1:'Rentar',t2:'Huracanes',t3:'Extranjeros',g1:'Rentar en Sarasota: lista antes de firmar',g2:'Temporada de huracanes para inquilinos',g3:'¿Un extranjero puede comprar propiedad en Florida? Lo que debes saber primero',s1:'Zonas de inundación, qué incluye la renta, el depósito según la ley de Florida y las preguntas que debes hacerle al dueño.',s2:'Seguro de inquilino vs. seguro de inundación, tu zona de evacuación y qué preguntarle al dueño antes de junio.',s3:'La ley de Florida de 2023 sobre compradores extranjeros, FIRPTA, el ITIN, el financiamiento y por qué comprar no da residencia.',read:'Leer la guía',sth:'Antes de firmar un contrato en Sarasota',stp:'Cuatro revisiones de la guía para inquilinos.',st1:'Revisa la zona de inundación',sp1:'Busca la dirección en el mapa de inundación antes de enamorarte de la vista.',st2:'Pregunta qué incluye la renta',sp2:'Agua, basura, control de plagas, parqueadero y cuotas pueden cambiar el costo real del mes.',st3:'Conoce las reglas del depósito',sp3:'La ley de Florida dice cómo el dueño guarda y devuelve el depósito. La guía lo explica.',st4:'Pregunta por el plan de huracanes',sp4:'¿Quién pone las persianas y qué pasa con el contrato si el apartamento se daña?',q:'Las buenas respuestas no deberían depender del idioma que hablas.',ah:'Sobre mí',ap1:'Soy bilingüe (español e inglés), vivo en Sarasota, Florida, y trabajo en administración de apartamentos para una empresa de la costa del Golfo.',ap2:'Nací en Colombia y paso mis días ayudando a residentes y propietarios a entender contratos, mantenimiento, presupuestos y planes para huracanes, muchas veces en los dos idiomas.',disc:'Este sitio es solo educativo y no es asesoría legal, tributaria, financiera ni migratoria. Alejandra Ortegón Aranda tiene una licencia de asociada de ventas de bienes raíces de Florida que actualmente está inactiva y no presta servicios de corretaje inmobiliario. Las opiniones son suyas y no de su empleador. Consulta a un profesional con licencia sobre tu situación.'};
+const EN={};document.querySelectorAll('#site [data-k]').forEach(e=>{EN[e.dataset.k]=e.textContent});
+let st={dir:'a',pal:'shell',type:'editorial',hero:'statement',nav:'bar',card:'rows',prem:[],lang:'en'};
+try{const s=JSON.parse(localStorage.getItem('aoa-picks')||'null');if(s&&PAL[s.pal]&&TYPE[s.type])st=Object.assign(st,s)}catch(e){}
+
+const chip=(g,v,label,small,extra)=>`<label class="chip ${extra||''}"><input type="radio" name="${g}" value="${v}"><span>${label}${small?`<small>${small}</small>`:''}</span></label>`;
+$('#f-dir').innerHTML=Object.entries(DIR).map(([k,d])=>chip('dir',k,d.name,d.note,'wide')).join('');
+$('#f-pal').innerHTML=Object.entries(PAL).map(([k,p])=>chip('pal',k,`<span class="sw">${['bg','band','accent','ink'].map(c=>`<i style="background:${p[c]}"></i>`).join('')}</span><span>${p.name}<small>${p.note}</small></span>`,'')).join('');
+$('#f-type').innerHTML=Object.entries(TYPE).map(([k,t])=>chip('type',k,`<span style="font-family:${t.fd};font-weight:${t.w};font-variation-settings:'wdth' ${t.wd};font-size:19px">Aa</span><span>${t.name}<small>${t.note}</small></span>`,'','wide')).join('');
+$('#f-hero').innerHTML=Object.entries(HERO).map(([k,n])=>chip('hero',k,n)).join('');
+$('#f-nav').innerHTML=Object.entries(NAV).map(([k,n])=>chip('nav',k,n)).join('');
+$('#f-card').innerHTML=Object.entries(CARD).map(([k,n])=>chip('card',k,n)).join('');
+$('#f-prem').innerHTML=PREM.map(([k,n,s])=>`<label class="tog"><input type="checkbox" value="${k}"><span>${n}${s?`<small>${s}</small>`:''}</span></label>`).join('');
+$('#insp').innerHTML=INSP.map(([n,u,t])=>`<li><a href="${u}">${n}</a><p>${t}</p></li>`).join('');
+
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const lum=c=>{const [r,g,b]=c.map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
+const cr=(a,b)=>{const A=lum(typeof a==='string'?hex(a):a),B=lum(typeof b==='string'?hex(b):b);return (Math.max(A,B)+.05)/(Math.min(A,B)+.05)};
+const mix=(fg,bg,a)=>{const F=hex(fg),B=hex(bg);return F.map((v,i)=>Math.round(v*a+B[i]*(1-a)))};
+function measure(p){
+  const sceneCols=[p.sky1,p.sky2,p.sun,p.water1,p.water2,p.roof];
+  const frost=Math.min(...sceneCols.map(c=>cr(p.ink,mix(p.surface,c,.78))));
+  const rows=[['Body text on page',cr(p.ink,p.bg),4.5],['Secondary text on page',cr(p.muted,p.bg),4.5],['Button label on button',cr(p.onacc,p.accent),4.5],['Button against page (UI)',cr(p.accent,p.bg),3],['Text on colour band',cr(p.bandink,p.band),4.5],['Frosted panel, worst spot',frost,4.5]];
+  $('#meas').innerHTML=rows.map(([n,v,min])=>`<tr><td>${n}</td><td>${v.toFixed(2)}:1 <span class="${v>=min?'ok':'bad'}">${v>=min?'pass':'fail'}</span></td></tr>`).join('');
+  return rows;
+}
+function apply(){
+  const p=PAL[st.pal],t=TYPE[st.type];
+  ['bg','surface','ink','muted','accent','onacc','band','bandink','sky1','sky2','sun','water1','water2','roof'].forEach(k=>site.style.setProperty('--'+k,p[k]));
+  site.classList.toggle('dark',!!p.dark);
+  site.style.setProperty('--fd',t.fd);site.style.setProperty('--fb',t.fb);site.style.setProperty('--fdw',t.w);site.style.setProperty('--wd',t.wd);site.style.setProperty('--hs',t.hs);
+  site.dataset.dir=st.dir;site.dataset.hero=st.hero;site.dataset.nav=st.nav;site.dataset.card=st.card;
+  PREM.forEach(([k])=>site.classList.toggle(k,st.prem.includes(k)));
+  document.querySelectorAll('.ctl input[type=radio]').forEach(i=>{i.checked=st[i.name]===i.value});
+  document.querySelectorAll('#f-prem input').forEach(i=>{i.checked=st.prem.includes(i.value)});
+  const dict=st.lang==='es'?ES:EN;
+  document.querySelectorAll('#site [data-k]').forEach(e=>{if(dict[e.dataset.k])e.textContent=dict[e.dataset.k]});
+  site.lang=st.lang;
+  const rows=measure(p);
+  const fails=rows.filter(r=>r[1]<r[2]).map(r=>r[0]);
+  $('#out').value=['My design picks (Alejandra Ortegon Aranda site)',
+    'Direction: '+DIR[st.dir].name,
+    'Palette: '+p.name+' (page '+p.bg+', ink '+p.ink+', accent '+p.accent+', band '+p.band+')',
+    'Fonts: '+t.name,
+    'Hero: '+HERO[st.hero],'Navigation: '+NAV[st.nav],'Guide cards: '+CARD[st.card],
+    'Premium touches: '+(st.prem.length?st.prem.map(k=>PREM.find(x=>x[0]===k)[1]).join(', '):'none'),
+    'Contrast: '+(fails.length?'fails on '+fails.join(', '):'all checks pass')].join('\n');
+  try{localStorage.setItem('aoa-picks',JSON.stringify(st))}catch(e){}
+  reveal();
+}
+document.querySelector('.ctl').addEventListener('change',e=>{
+  const i=e.target;
+  if(i.type==='radio'){st[i.name]=i.value;if(i.name==='dir')Object.assign(st,DIR[i.value].set)}
+  else if(i.type==='checkbox'){st.prem=[...document.querySelectorAll('#f-prem input:checked')].map(x=>x.value)}
+  apply();
+});
+$('#langbtn').addEventListener('click',()=>{st.lang=st.lang==='en'?'es':'en';apply()});
+$('#copy').addEventListener('click',async()=>{
+  const msg=$('#copied');
+  try{await navigator.clipboard.writeText($('#out').value);msg.textContent='Copied. Paste it into the chat.'}
+  catch(e){$('#out').select();msg.textContent='Select all the text below and copy it.'}
+});
+const setView=ph=>{$('#stage').classList.toggle('phone',ph);$('#v-phone').setAttribute('aria-pressed',ph);$('#v-wide').setAttribute('aria-pressed',!ph)};
+$('#v-phone').addEventListener('click',()=>setView(true));
+$('#v-wide').addEventListener('click',()=>setView(false));
+if(window.innerWidth<700)setView(false);
+
+const pic=$('#stpic');
+const stepObs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){document.querySelectorAll('#steps li').forEach(l=>l.classList.toggle('on',l===en.target));pic.dataset.step=en.target.dataset.s}})},{rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('#steps li').forEach(l=>stepObs.observe(l));
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const revObs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){en.target.classList.remove('pre');revObs.unobserve(en.target)}})},{rootMargin:'0px 0px -8% 0px'});
+function reveal(){
+  document.querySelectorAll('#site .rv').forEach(el=>{
+    if(st.prem.includes('motion')&&!reduce.matches){const r=el.getBoundingClientRect();if(r.top>innerHeight){el.classList.add('pre');revObs.observe(el)}}
+    else{el.classList.remove('pre');revObs.unobserve(el)}
+  });
+}
+apply();
+}
+</script>
