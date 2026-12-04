@@ -2,29 +2,29 @@
 Only facts listed here as CONFIRMED may appear on the site. Everything else is a visible placeholder.
 Last updated: 2026-12-04
 
-## Confirmed (source: Alejandra's own current site, index.html and crecimiento.html, Nov 2026)
-- Name: Alejandra Ortegon Aranda (also written Alejandra Ortegón Aranda)
-- Licensed real estate sales associate in Florida (license from the Florida Real Estate Commission)
-- Completes the continuing education her Florida license requires
-- Student of Administración Comercial y Financiera at UPTC (Universidad Pedagógica y Tecnológica de Colombia)
-- Languages: Spanish and English
-- Describes herself also as a consultant and investor (consultora e inversionista)
-- Headshot available: img/alejandra-ortegon-aranda.jpg
+## Confirmed (source: her Sarasota site, repo alejandra-ortegon-aranda/sarasota, commit f5728da, pushed 2026-11-30)
+- Name: Alejandra Ortegon Aranda (also Alejandra Ortegón Aranda, Alejandra Aranda)
+- Based in Sarasota, Florida. Born in Colombia. Bilingual English and Spanish.
+- Works in multifamily (apartment) property management for a Gulf Coast apartment company (employer not named; opinions are her own)
+- Holds a Florida real estate sales associate license that is currently INACTIVE. Does not provide real estate brokerage services. Does not sell properties or arrange financing. Receives nothing for referrals.
+- Studies Administración Comercial y Financiera (Business Administration and Finance) at UPTC, Colombia
+- Site purpose: plain-language bilingual guides for renters, homeowners and investors (relocating Americans, Spanish-speaking renters, investors abroad)
+- Sections: Live in Sarasota, Invest from Anywhere, Own & Finance (coming soon), Landlord Lab (coming soon), Careers in Apartments (coming soon), About
+- Published guides (EN + ES): Renting in Sarasota checklist; Hurricane season for renters; Can foreigners buy property in Florida
+- Disclaimer (keep on every page): educational only, not legal, tax, financial or immigration advice; inactive license; opinions her own, not her employer's
+- Profiles: LinkedIn https://www.linkedin.com/in/alejandra-ortegon-aranda-4773491a2/ ; YouTube https://www.youtube.com/@ALEJANDRAORTEGONARANDA ; Instagram https://www.instagram.com/alejandra_aranda0/
+- Headshot: img/alejandra-ortegon-aranda.jpg (in the blog repo)
 
 ## Confirmed in chat (2026-12-04)
-- Market focus: Sarasota, Florida (she pointed to a /sarasota/ page)
-- Site language: English and Spanish (both)
-- The new site will replace the current course blog completely (at Phase 5, only after her final yes)
+- The new site is for what the /sarasota/ site does. English and Spanish.
+- It will replace the current course blog completely (at Phase 5, only after her final yes)
+
+## Conflict to resolve
+- The old blog says "asociada de ventas con licencia en Florida" (sounds active). The Sarasota site says the license is inactive. We use INACTIVE wording until she confirms.
 
 ## Missing: placeholders until confirmed
-- [CONFIRM: brokerage name] (Florida advertising rules appear to require the brokerage name on all ads; to verify)
-- [CONFIRM: license number]
-- [Phone] [Email] [Hours]
-- [CONFIRM: areas served] (Sarasota city only? Lakewood Ranch, Venice, Siesta Key, Bradenton?)
-- [CONFIRM: services] (buyers, sellers, rentals, investors, relocation from Latin America?)
-- [CONFIRM: main action] (call, text, WhatsApp, book a consult?)
-- [CONFIRM: ideal client and what makes them hesitate]
-- [CONFIRM: reviews with links] (Zillow, Google, Realtor.com) or none yet
-- [CONFIRM: year licensed]
-- [CONFIRM: REALTOR membership] (the word "Realtor" may only be used by members of the National Association of Realtors)
-- [CONFIRM: fees or commission info, if any should be shown]
+- [CONFIRM: main action for visitors] (email/contact form, newsletter, YouTube, WhatsApp?)
+- [Email] [CONFIRM: phone shown or not]
+- [CONFIRM: can the employer type be named, e.g. "a Gulf Coast apartment company"] (already on her site, so OK as written)
+- [CONFIRM: years in property management, role title]
+- [CONFIRM: does she plan to reactivate her license?] (changes what the site may say)
