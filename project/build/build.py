@@ -19,7 +19,7 @@ T = {
         "read": "Read the guide", "by": "By", "updated": "Updated", "toc": "In this guide",
         "disc": "This site is for educational purposes only and is not legal, tax, financial or immigration advice. Alejandra Ortegon Aranda holds a Florida real estate sales associate license that is currently inactive and does not provide real estate brokerage services. Opinions are her own and not those of her employer. Consult a licensed professional about your situation.",
         "f_guides": "Guides", "f_contact": "Contact", "f_line": "Plain answers about living, owning and investing in Sarasota, in English and Spanish.",
-        "privacy": "Privacy", "hint": "This page is also in Spanish.", "hint_go": "Ver en español", "close": "Close", "contact_label": "Contact Alejandra",
+        "privacy": "Privacy", "hint": "Esta página también está en español.", "hint_go": "Ver en español", "close": "Cerrar", "contact_label": "Contact Alejandra",
         "ctah": "Have a question about your situation?", "ctap": "Message me in English or Spanish. I'll answer what I can and tell you which licensed professional to ask for the rest.",
         "lang_name": "English"},
  "es": {"nav": [("/es/vivir/", "Vivir en Sarasota"), ("/es/invertir/", "Invertir desde cualquier lugar"), ("/es/sobre-mi/", "Sobre mí"), ("/es/contacto/", "Contacto")],
@@ -27,7 +27,7 @@ T = {
         "read": "Leer la guía", "by": "Por", "updated": "Actualizado", "toc": "En esta guía",
         "disc": "Este sitio es solo educativo y no es asesoría legal, tributaria, financiera ni migratoria. Alejandra Ortegón Aranda tiene una licencia de asociada de ventas de bienes raíces de Florida que actualmente está inactiva y no presta servicios de corretaje inmobiliario. Las opiniones son suyas y no de su empleador. Consulta a un profesional con licencia sobre tu situación.",
         "f_guides": "Guías", "f_contact": "Contacto", "f_line": "Respuestas claras para vivir, comprar e invertir en Sarasota, en español e inglés.",
-        "privacy": "Privacidad", "hint": "Esta página también está en inglés.", "hint_go": "View in English", "close": "Cerrar", "contact_label": "Contactar a Alejandra",
+        "privacy": "Privacidad", "hint": "This page is also in English.", "hint_go": "View in English", "close": "Close", "contact_label": "Contactar a Alejandra",
         "ctah": "¿Tienes una pregunta sobre tu caso?", "ctap": "Escríbeme en español o en inglés. Respondo lo que pueda y te digo a qué profesional con licencia preguntarle el resto.",
         "lang_name": "Español"},
 }
@@ -120,7 +120,7 @@ def layout(path, title, desc, main, extra_ld=None, crumbs=None, og_type="website
 </head>
 <body>
 <a class="skip" href="#main">{t["skip"]}</a>
-<aside class="langhint" id="langhint" aria-label="{t["hint_go"]}" hidden><div class="wrap"><span lang="{other_lang}">{t["hint"]}</span><a href="{other_link}" hreflang="{other_lang}" lang="{other_lang}">{t["hint_go"]}</a><button type="button" id="langclose">{t["close"]}</button></div></aside>
+<aside class="langhint" id="langhint" aria-label="{t["hint_go"]}" lang="{other_lang}" hidden><div class="wrap"><span lang="{other_lang}">{t["hint"]}</span><a href="{other_link}" hreflang="{other_lang}" lang="{other_lang}">{t["hint_go"]}</a><button type="button" id="langclose" lang="{other_lang}">{t["close"]}</button></div></aside>
 <header class="hdr"><div class="wrap hdr-in">
 <a class="brand" href="{home}"><span class="mono" aria-hidden="true">{S["short"]}</span><span class="bn"><span>Alejandra</span><span>{"Ortegon Aranda" if lang == "en" else "Ortegón Aranda"}</span></span></a>
 <nav class="nav-wide" aria-label="Main">{nav}</nav>
@@ -189,9 +189,9 @@ def signup_form(lang, path):
 <p class="hp"><label>Leave empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></p>
 <div class="f2"><div class="field"><label for="{pid}-name">{"Your name" if en else "Tu nombre"}</label><input id="{pid}-name" type="text" name="name" autocomplete="name" required></div>
 <div class="field"><label for="{pid}-email">Email</label><input id="{pid}-email" type="email" name="email" autocomplete="email" required></div></div>
-<div class="f2"><div class="field"><label for="{pid}-need">{"I'm interested in" if en else "Me interesa"}</label><select id="{pid}-need" name="interest">{''.join(f'<option>{E(o)}</option>' for o in opts)}</select></div>
+<div class="f2"><div class="field"><label for="{pid}-need">{"I'm interested in" if en else "Me interesa"}</label><select id="{pid}-need" name="interest">{''.join(f'<option{" selected" if (k == 2 and ("invest" in path or "invertir" in path)) else ""}>{E(o)}</option>' for k, o in enumerate(opts))}</select></div>
 <div class="field"><label for="{pid}-lang">{"Language for emails" if en else "Idioma de los correos"}</label><select id="{pid}-lang" name="language">{'<option>English</option><option>Español</option>' if en else '<option>Español</option><option>English</option>'}</select></div></div>
-<label class="consent"><input type="checkbox" name="consent" value="yes" required><span>{"Yes, email me new guides. I can stop any time by replying to an email." if en else "Sí, envíenme las guías nuevas por correo. Puedo dejar de recibirlas cuando quiera respondiendo un correo."} <a href="{"/privacy/" if en else "/es/privacidad/"}">{"How my information is used" if en else "Cómo se usa mi información"}</a></span></label>
+<label class="consent"><input type="checkbox" name="consent" value="yes" required><span>{"Yes, email me new guides. I can stop any time by replying to an email." if en else "Sí, envíame las guías nuevas por correo. Puedo dejar de recibirlas cuando quiera respondiendo un correo."} <a href="{"/privacy/" if en else "/es/privacidad/"}">{"How my information is used" if en else "Cómo se usa mi información"}</a></span></label>
 <button class="btn" type="submit">{"Send me new guides" if en else "Quiero recibir las guías"}</button>
 </form>'''
 
@@ -201,8 +201,8 @@ def contact_form(lang):
     thanks = B + ("/contact/thanks/" if en else "/es/contacto/gracias/")
     who = (["Moving to or renting in Sarasota", "Buying a home", "Investing from another state or country", "Landlord or owner", "Something else"] if en else
            ["Me mudo o rento en Sarasota", "Quiero comprar casa", "Quiero invertir desde otro estado o país", "Soy propietario o arrendador", "Otra cosa"])
-    when = (["In the next 3 months", "In 3 to 12 months", "In more than a year", "Just researching"] if en else
-            ["En los próximos 3 meses", "En 3 a 12 meses", "En más de un año", "Solo estoy investigando"])
+    when = (["Not sure yet", "In the next 3 months", "In 3 to 12 months", "In more than a year", "Just researching"] if en else
+            ["Todavía no sé", "En los próximos 3 meses", "En 3 a 12 meses", "En más de un año", "Solo estoy investigando"])
     langs = ["English", "Español"]
     if not en: langs = ["Español", "English"]
     return f'''<form class="form" action="{S["form_endpoint"]}" method="POST">
@@ -215,7 +215,7 @@ def contact_form(lang):
 <div class="f2"><div class="field"><label for="c-wa">WhatsApp <span class="hint">{"(optional, with country code)" if en else "(opcional, con código de país)"}</span></label><input id="c-wa" type="tel" name="whatsapp" autocomplete="tel"></div>
 <div class="field"><label for="c-country">{"Where do you live now?" if en else "¿Dónde vives ahora?"}</label><input id="c-country" type="text" name="country" autocomplete="country-name"></div></div>
 <div class="f2"><div class="field"><label for="c-who">{"What fits you best?" if en else "¿Qué te describe mejor?"}</label><select id="c-who" name="situation">{''.join(f'<option>{E(o)}</option>' for o in who)}</select></div>
-<div class="field"><label for="c-when">{"When?" if en else "¿Cuándo?"}</label><select id="c-when" name="timeline">{''.join(f'<option>{E(o)}</option>' for o in when)}</select></div></div>
+<div class="field"><label for="c-when">{"Any timing in mind? (optional)" if en else "¿Tienes una fecha en mente? (opcional)"}</label><select id="c-when" name="timeline">{''.join(f'<option>{E(o)}</option>' for o in when)}</select></div></div>
 <div class="field"><label for="c-lang">{"Preferred language" if en else "Idioma preferido"}</label><select id="c-lang" name="language">{''.join(f'<option>{o}</option>' for o in langs)}</select></div>
 <div class="field"><label for="c-msg">{"Your question" if en else "Tu pregunta"}</label><textarea id="c-msg" name="message" required></textarea></div>
 <label class="consent"><input type="checkbox" name="guides_by_email" value="yes"><span>{"Also email me new guides (optional)." if en else "También quiero recibir las guías nuevas por correo (opcional)."}</span></label>
@@ -247,6 +247,13 @@ for lang, path, src, tag in GUIDES:
     toc = re.search(r'<div class="toc">(.*?)</div>', body, re.S)
     body = body.replace(toc.group(0), "") if toc else body
     toc_inner = re.sub(r"<strong>.*?</strong>", "", toc.group(1), flags=re.S) if toc else ""
+    if not toc_inner.strip():  # build the list from the section headings
+        items = []
+        def _id(m):
+            n = len(items) + 1; txt = re.sub(r"<[^>]+>", "", m.group(1)); items.append((f"s{n}", re.sub(r"^\d+\.\s*", "", txt)))
+            return f'<h2 id="s{n}">{m.group(1)}</h2>'
+        body = re.sub(r"<h2>(.*?)</h2>", _id, body)
+        toc_inner = "<ol>" + "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in items) + "</ol>"
     body = re.sub(r"(<table.*?</table>)", r'<div class="tbl">\1</div>', body, flags=re.S)
     parts = [p.strip() for p in meta.split("·")]
     read = parts[-1] if len(parts) > 2 else ""
@@ -266,11 +273,13 @@ SUMM = {
 }
 
 
-def tiles(paths, lang):
+def tiles(paths, lang, soon=()):
     out = []
     for p in paths:
         g = G[p]
         out.append(f'<li class="tile"><span class="tag">{E(g["tag"])}</span><h3><a href="{p}">{E(g["h1"])}</a></h3><p>{E(SUMM[p])}</p><span class="go" aria-hidden="true">{T[lang]["read"]}</span></li>')
+    for h, d in soon:
+        out.append(f'<li class="tile soon"><span class="tag">{"Coming soon" if lang == "en" else "Muy pronto"}</span><h3>{E(h)}</h3><p>{E(d)}</p></li>')
     return '<ul class="tiles">' + "".join(out) + "</ul>"
 
 
@@ -321,14 +330,14 @@ def build_home(lang):
              ["/es/vivir/rentar-en-sarasota.html", "/es/vivir/huracanes-inquilinos.html", "/es/invertir/extranjeros-comprar-florida.html"]
     fb = guides[2]; rent = guides[0]
     if en:
-        faq = [("Is Alejandra Ortegon Aranda a real estate agent?", "Not right now. She holds a Florida real estate sales associate license that is currently inactive and does not provide real estate brokerage services. She works in multifamily property management in Sarasota and writes free guides for renters, homeowners and investors.", None),
+        faq = [("Is Alejandra Ortegon Aranda a real estate agent?", "Not right now. I hold a Florida real estate sales associate license that is currently inactive, so I don't provide real estate brokerage services. I work in multifamily property management in Sarasota and write free guides for renters, homeowners and investors.", None),
                ("Can foreigners buy property in Florida?", "In most cases, yes. Non-US citizens can generally own real estate in Florida, but a 2023 Florida law restricts buyers connected to certain countries, and taxes work differently for foreign owners.", (fb, "Read the full guide")),
                ("What should I check before renting in Sarasota?", "Check the flood and evacuation zone, the full monthly cost, the security deposit rules under Florida law and the lease clauses, then document the unit when you move in.", (rent, "Read the renter's checklist")),
-               ("Which languages does she help in?", "English and Spanish. Every guide on this site is published in both.", None),
-               ("How do I contact her?", f"Send a message on WhatsApp or use the contact form. Email: {S['email']}.", ("/contact/", "Go to the contact page")),
-               ("Do the guides cost anything?", "No. The guides are free to read, and she doesn't receive anything for referrals.", None)]
-        kick = "Sarasota, Florida, in English and Spanish"
-        lede = "I'm Alejandra Ortegon Aranda. I work in apartment property management in Sarasota and write plain-language guides for renters, homeowners and investors, whether you're moving from Ohio, Bogotá or anywhere in between."
+               ("Which languages do you help in?", "English and Spanish. Every guide on this site is published in both.", None),
+               ("How do I contact Alejandra?", f"Send me a message on WhatsApp or use the contact form. Email: {S['email']}.", ("/contact/", "Go to the contact page")),
+               ("Do the guides cost anything?", "No. The guides are free to read, and I don't receive anything for referrals.", None)]
+        kick = "Free guides · Sarasota, Florida · English and Spanish"
+        lede = "I'm Alejandra Ortegon Aranda. I work in apartment property management in Sarasota and write free, plain-language guides for renters, homeowners and investors, whether you're moving from Ohio, Bogotá or anywhere in between."
         c1, c2 = "Start with the renter's guide", "Ask me on WhatsApp"
         trust = "I work in property management, not sales, and I don't receive anything for referrals."
         gp = "Three guides are ready in English and Spanish. More are on the way."
@@ -342,14 +351,14 @@ def build_home(lang):
         title = "Alejandra Ortegon Aranda | Sarasota guides for renting, owning and investing"
         desc = "Plain-language guides in English and Spanish about renting, owning and investing in Sarasota, Florida, by Alejandra Ortegon Aranda."
     else:
-        faq = [("¿Alejandra Ortegón Aranda es agente de bienes raíces?", "Por ahora no. Tiene una licencia de asociada de ventas de bienes raíces de Florida que actualmente está inactiva y no presta servicios de corretaje inmobiliario. Trabaja en administración de apartamentos en Sarasota y escribe guías gratuitas para inquilinos, propietarios e inversionistas.", None),
+        faq = [("¿Alejandra Ortegón Aranda es agente de bienes raíces?", "Por ahora no. Tengo una licencia de asociada de ventas de bienes raíces de Florida que actualmente está inactiva, así que no presto servicios de corretaje inmobiliario. Trabajo en administración de apartamentos en Sarasota y escribo guías gratuitas para inquilinos, propietarios e inversionistas.", None),
                ("¿Un extranjero puede comprar propiedad en Florida?", "En la mayoría de los casos, sí. Las personas que no son ciudadanas de EE. UU. generalmente pueden ser dueñas de propiedades en Florida, pero una ley de Florida de 2023 limita a compradores vinculados con ciertos países, y los impuestos funcionan distinto para dueños extranjeros.", (fb, "Leer la guía completa")),
                ("¿Qué debo revisar antes de rentar en Sarasota?", "Revisa la zona de inundación y de evacuación, el costo mensual completo, las reglas del depósito según la ley de Florida y las cláusulas del contrato, y documenta el apartamento al mudarte.", (rent, "Leer la lista para inquilinos")),
-               ("¿En qué idiomas ayuda?", "En español y en inglés. Todas las guías del sitio están publicadas en los dos idiomas.", None),
-               ("¿Cómo la contacto?", f"Escríbele por WhatsApp o usa el formulario de contacto. Correo: {S['email']}.", ("/es/contacto/", "Ir a la página de contacto")),
-               ("¿Las guías cuestan algo?", "No. Las guías son gratuitas y ella no recibe nada por referidos.", None)]
-        kick = "Sarasota, Florida, en español e inglés"
-        lede = "Soy Alejandra Ortegón Aranda. Trabajo en administración de apartamentos en Sarasota y escribo guías sencillas para inquilinos, propietarios e inversionistas, en tu idioma."
+               ("¿En qué idiomas ayudas?", "En español y en inglés. Todas las guías del sitio están publicadas en los dos idiomas.", None),
+               ("¿Cómo contacto a Alejandra?", f"Escríbeme por WhatsApp o usa el formulario de contacto. Correo: {S['email']}.", ("/es/contacto/", "Ir a la página de contacto")),
+               ("¿Las guías cuestan algo?", "No. Las guías son gratuitas y no recibo nada por referidos.", None)]
+        kick = "Guías gratis · Sarasota, Florida · en español e inglés"
+        lede = "Soy Alejandra Ortegón Aranda. Trabajo en administración de apartamentos en Sarasota y escribo guías gratuitas y sencillas para inquilinos, propietarios e inversionistas, en tu idioma."
         c1, c2 = "Empieza con la guía para inquilinos", "Pregúntame por WhatsApp"
         trust = "Trabajo en administración de propiedades, no en ventas, y no recibo nada por referidos."
         gp = "Tres guías ya están listas en español e inglés. Vienen más."
@@ -382,13 +391,13 @@ def build_home(lang):
 {signup_form(lang, path)}
 </div></section>
 <section class="plx" aria-label="{"Quote" if en else "Cita"}"><div class="plx-img"><div class="fix">{SCENE}</div></div>
-<div class="wrap" style="width:100%"><blockquote><p>{h("q")}</p><cite>{E(NAME[lang])}</cite></blockquote></div></section>
+<div class="wrap" style="width:100%"><blockquote><p>{h("q")}</p></blockquote></div></section>
 <section class="sec"><div class="wrap">
 <div class="sec-head"><h2>{h("f")}</h2></div>
 <div class="faq">{faq_html}</div>
 </div></section>
 <section class="sec" style="padding-top:0"><div class="wrap about">
-<img src="/assets/alejandra-360.jpg" srcset="/assets/alejandra-360.jpg 360w, /assets/alejandra-520.jpg 520w" sizes="360px" width="360" height="450" alt="{E(NAME[lang])}" loading="lazy">
+<img class="avatar" src="/assets/alejandra-avatar.jpg" width="240" height="240" alt="{E(NAME[lang])}" loading="lazy">
 <div><h2 style="margin-bottom:18px">{h("a")}</h2><ul class="facts">{"".join(f"<li>{E(f)}</li>" for f in facts)}</ul>{"".join(f"<p>{E(p)}</p>" for p in about)}
 <div class="links"><a href="{about_url}">{more}</a><a href="{S["linkedin"]}">LinkedIn</a><a href="{S["youtube"]}">YouTube</a><a href="{S["instagram"]}">Instagram</a></div></div>
 </div></section>'''
@@ -403,8 +412,8 @@ def build_hub(lang, kind):
         lead = ("Whether you're relocating from up north, retiring to the Gulf Coast or renting in the US for the first time, these guides cover what people usually learn the hard way." if en else
                 "Si vas a rentar por primera vez en Estados Unidos, si llegas de otro país o de otro estado, estas guías explican lo que muchos aprenden a la mala.")
         paths = ["/live/renting-in-sarasota.html", "/live/hurricane-prep-renters.html"] if en else ["/es/vivir/rentar-en-sarasota.html", "/es/vivir/huracanes-inquilinos.html"]
-        nxt = ("Coming next: Sarasota areas at a glance, with Downtown, Fruitville, Gulf Gate, Venice, North Port and Lakewood Ranch compared by commute, cost and lifestyle." if en else
-               "Muy pronto: las zonas de Sarasota, con Downtown, Fruitville, Gulf Gate, Venice, North Port y Lakewood Ranch comparados por distancia, costo y estilo de vida.")
+        soon = ([("Sarasota areas at a glance", "Downtown, Fruitville, Gulf Gate, Venice, North Port and Lakewood Ranch compared by commute, cost and lifestyle.")] if en else
+                [("Las zonas de Sarasota de un vistazo", "Downtown, Fruitville, Gulf Gate, Venice, North Port y Lakewood Ranch comparados por distancia, costo y estilo de vida.")])
         title = "Living in Sarasota: guides for renters and newcomers | Alejandra Ortegon Aranda" if en else "Vivir en Sarasota: guías para inquilinos y recién llegados | Alejandra Ortegón Aranda"
         desc = "Renting, flood zones and hurricane season in Sarasota, explained in plain language." if en else "Rentar, zonas de inundación y temporada de huracanes en Sarasota, explicados en palabras sencillas."
     else:
@@ -413,14 +422,22 @@ def build_hub(lang, kind):
         lead = ("From inside property management, I see what surprises owners who don't live here: insurance, condo rules, hurricanes and taxes. These guides help you ask the right questions before you talk to an agent, lender, CPA or attorney." if en else
                 "Desde la administración de propiedades veo lo que sorprende a los dueños que no viven aquí: seguros, reglas de condominios, huracanes e impuestos. Estas guías te ayudan a hacer las preguntas correctas antes de hablar con un agente, un banco, un contador o un abogado.")
         paths = ["/invest/foreign-buyers-florida.html"] if en else ["/es/invertir/extranjeros-comprar-florida.html"]
-        nxt = ("Coming next: the hidden costs of Gulf Coast ownership, and managing a rental from another country." if en else
-               "Muy pronto: los costos ocultos de ser dueño en la costa del Golfo y cómo administrar una propiedad en renta desde otro país.")
+        soon = ([("The hidden costs of Gulf Coast ownership", "Insurance, condo and HOA fees, property taxes and hurricane prep, seen from the management side."),
+                 ("Managing a rental from another country", "What owners abroad set up before they rent out a Florida property.")] if en else
+                [("Los costos ocultos de ser dueño en la costa del Golfo", "Seguros, cuotas de condominio y HOA, impuestos y preparación para huracanes, vistos desde la administración."),
+                 ("Cómo administrar una propiedad en renta desde otro país", "Lo que preparan los dueños en el extranjero antes de rentar una propiedad en Florida.")])
         title = "Invest from Anywhere: Sarasota guides for out-of-state and international investors | Alejandra Ortegon Aranda" if en else "Invertir desde cualquier lugar: guías de Sarasota para inversionistas extranjeros | Alejandra Ortegón Aranda"
         desc = "What out-of-state and international investors should know before buying on Florida's Gulf Coast." if en else "Lo que debe saber un inversionista de otro estado o país antes de comprar en la costa del Golfo de Florida."
     TWIN[path] = h1
     crumbs = [("/" if en else "/es/", t["home"]), (path, dict(t["nav"])[path])]
-    main = head_block(path, h1, E(lead), crumbs) + f'<section class="sec" style="padding-top:48px"><div class="wrap"><h2 class="sr">{"Guides" if en else "Guías"}</h2>{tiles(paths, lang)}<p class="next">{E(nxt)}</p>{cta_box(lang)}</div></section>'
+    main = head_block(path, h1, E(lead), crumbs) + f'''<section class="sec" style="padding-top:48px"><div class="wrap"><h2 class="sr">{"Guides" if en else "Guías"}</h2>{tiles(paths, lang, soon)}</div></section>
+<section class="sec band"><div class="wrap band-grid"><div><h2>{"Get the next guide by email" if en else "Recibe la próxima guía por correo"}</h2><p class="lead" style="margin-top:20px">{"Free, in English or Spanish. I'll email you when it's published." if en else "Gratis, en español o en inglés. Te escribo cuando la publique."}</p></div>{signup_form(lang, path)}</div></section>
+<section class="sec"><div class="wrap">{cta_box(lang)}</div></section>'''
     PAGES[path] = (path, title, desc, main, crumbs)
+
+
+DBPR = {"en": 'My Florida real estate sales associate license is currently inactive. You can check its status yourself on the <a href="https://www.myfloridalicense.com/wl11.asp?mode=0&amp;SID=">Florida DBPR license search</a> (search by my last name).',
+        "es": 'Mi licencia de asociada de ventas de bienes raíces de Florida está inactiva. Puedes verificar su estado en la <a href="https://www.myfloridalicense.com/wl11.asp?mode=0&amp;SID=">búsqueda de licencias del DBPR de Florida</a> (busca por mi apellido).'}
 
 
 def build_about(lang):
@@ -430,6 +447,7 @@ def build_about(lang):
     if en:
         ps = ["I'm a bilingual (English and Spanish) professional based in Sarasota, Florida, working in multifamily property management for a Gulf Coast apartment company.",
               "Born in Colombia, I spend my days helping residents and owners understand leases, maintenance, budgets and hurricane plans, often in both languages.",
+              "This site is personal and separate from my job, so I don't name my employer here.",
               "I study Business Administration and Finance (Administración Comercial y Financiera) at the Universidad Pedagógica y Tecnológica de Colombia (UPTC), so I like to connect the numbers (cash flow, insurance, financing) with the day-to-day reality of a home.",
               "I started this site because the same questions come up again and again, from American families relocating south, from Spanish-speaking renters, and from investors abroad. Good answers shouldn't depend on which language you speak."]
         do_h, do = "What I do here", ["Write free guides about renting, owning and investing in Sarasota, in English and Spanish", "Answer questions by WhatsApp or the contact form", "Point you to the right kind of licensed professional when you need one"]
@@ -439,6 +457,7 @@ def build_about(lang):
     else:
         ps = ["Soy una profesional bilingüe (español e inglés) en Sarasota, Florida. Trabajo en administración de apartamentos para una empresa de la costa del Golfo.",
               "Nací en Colombia, y mi día a día es ayudar a residentes y propietarios a entender contratos, mantenimiento, presupuestos y planes para huracanes, muchas veces en los dos idiomas.",
+              "Este sitio es personal y separado de mi trabajo, por eso no nombro aquí a la empresa donde trabajo.",
               "Estudio Administración Comercial y Financiera en la Universidad Pedagógica y Tecnológica de Colombia (UPTC). Me gusta conectar los números (flujo de caja, seguros, financiamiento) con la realidad de un hogar.",
               "Creé este sitio porque las mismas preguntas llegan una y otra vez: de familias latinas que rentan por primera vez en Estados Unidos, de estadounidenses que se mudan al sur y de inversionistas en el extranjero. Una buena respuesta no debería depender del idioma que hablas."]
         do_h, do = "Lo que hago aquí", ["Escribo guías gratuitas sobre rentar, ser dueño e invertir en Sarasota, en español e inglés", "Respondo preguntas por WhatsApp o por el formulario de contacto", "Te indico qué tipo de profesional con licencia necesitas cuando haga falta"]
@@ -451,6 +470,7 @@ def build_about(lang):
 <div class="prose">{"".join(f"<p>{E(p)}</p>" for p in ps)}
 <div class="f2" style="margin-top:28px"><div class="card" style="margin:0"><h2>{do_h}</h2><ul class="facts">{"".join(f"<li>{E(x)}</li>" for x in do)}</ul></div>
 <div class="card" style="margin:0"><h2>{dont_h}</h2><ul class="facts">{"".join(f"<li>{E(x)}</li>" for x in dont)}</ul></div></div>
+<p class="callout">{DBPR[lang]}</p>
 <div class="links" style="margin-top:20px"><a href="{S["linkedin"]}">LinkedIn</a><a href="{S["youtube"]}">YouTube</a><a href="{S["instagram"]}">Instagram</a></div>
 {cta_box(lang)}</div></div></section>'''
     PAGES[path] = (path, title, desc, main, crumbs)
@@ -476,7 +496,7 @@ def build_contact(lang):
         desc = "Pregúntale a Alejandra Ortegón Aranda sobre rentar, ser dueño o invertir en Sarasota, en español o inglés, por WhatsApp o con el formulario."
     crumbs = [("/" if en else "/es/", t["home"]), (path, dict(t["nav"])[path])]
     main = head_block(path, h1, E(intro), crumbs) + f'''<div class="wrap contact">
-<div><div class="card" style="margin-top:0"><h2>{fast_h}</h2><p>{fast}</p><a class="btn" href="{WA}">{ICON_CHAT}WhatsApp</a></div>
+<div><div class="card" style="margin-top:0"><h2>{fast_h}</h2><p>{fast}</p><a class="btn" href="{WA}">{ICON_CHAT}WhatsApp</a><p class="small" style="margin-top:12px">+1 513 415 4029</p></div>
 <p style="margin-top:24px">{mail} <a href="mailto:{S["email"]}">{S["email"]}</a></p>
 <p class="muted">{E(honest)}</p></div>
 {contact_form(lang)}
@@ -488,9 +508,9 @@ def build_simple(lang, kind):
     en = lang == "en"; t = T[lang]
     if kind == "thanks":
         path = "/contact/thanks/" if en else "/es/contacto/gracias/"
-        h1 = "Thank you, your message is on its way" if en else "Gracias, tu mensaje va en camino"
-        body = ("<p>I read every message myself. If you also asked for new guides, they'll arrive by email.</p>" if en else
-                "<p>Leo cada mensaje personalmente. Si también pediste las guías nuevas, te llegarán por correo.</p>")
+        h1 = "Thank you, it's on its way" if en else "Gracias, ya va en camino"
+        body = ("<p>If you signed up for new guides, you're on the list and they'll arrive by email. If you sent a question, I read every message myself and will answer you.</p>" if en else
+                "<p>Si te suscribiste a las guías nuevas, ya estás en la lista y te llegarán por correo. Si me enviaste una pregunta, leo cada mensaje personalmente y te voy a responder.</p>")
         body += f'<div class="row"><a class="btn" href="{"/live/" if en else "/es/vivir/"}">{"Read the guides" if en else "Leer las guías"}</a><a class="btn ghost" href="{WA}">{ICON_CHAT}WhatsApp</a></div>'
         title = "Thank you | Alejandra Ortegon Aranda" if en else "Gracias | Alejandra Ortegón Aranda"
         desc = "Your message was sent." if en else "Tu mensaje fue enviado."
