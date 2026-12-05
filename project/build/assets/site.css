@@ -36,6 +36,11 @@ h3{font-size:clamp(1.45rem,2.2vw,1.9rem);line-height:1.12}
 p{margin:0 0 1em}
 .twin{font-family:var(--serif);color:var(--muted);font-size:.52em;line-height:1.12;display:block;margin-top:.35em;letter-spacing:0}
 h2 .twin{font-size:.6em}
+p.twin{margin:.3em 0 0}
+h1+.twin{font-size:clamp(1.35rem,3.2vw,2.8rem)}
+h2+.twin{font-size:clamp(1.2rem,2.4vw,2rem)}
+h3+.twin{font-size:1.1rem}
+h1:has(+.twin),h2:has(+.twin),h3:has(+.twin){margin-bottom:0}
 .lead{font-size:clamp(1.1rem,1.5vw,1.3rem);max-width:58ch}
 .muted{color:var(--muted)}
 

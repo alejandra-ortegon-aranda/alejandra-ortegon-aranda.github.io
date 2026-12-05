@@ -203,8 +203,8 @@ def contact_form(lang):
            ["Me mudo o rento en Sarasota", "Quiero comprar casa", "Quiero invertir desde otro estado o país", "Soy propietario o arrendador", "Otra cosa"])
     when = (["In the next 3 months", "In 3 to 12 months", "In more than a year", "Just researching"] if en else
             ["En los próximos 3 meses", "En 3 a 12 meses", "En más de un año", "Solo estoy investigando"])
-    langs = ["English", "Español", "Português", "Français"]
-    if not en: langs = ["Español", "English", "Português", "Français"]
+    langs = ["English", "Español"]
+    if not en: langs = ["Español", "English"]
     return f'''<form class="form" action="{S["form_endpoint"]}" method="POST">
 <input type="hidden" name="_subject" value="{"New message from the website" if en else "Nuevo mensaje desde el sitio web"} ({T[lang]["lang_name"]})">
 <input type="hidden" name="_next" value="{thanks}"><input type="hidden" name="_template" value="table">
@@ -433,7 +433,7 @@ def build_about(lang):
               "I study Business Administration and Finance (Administración Comercial y Financiera) at the Universidad Pedagógica y Tecnológica de Colombia (UPTC), so I like to connect the numbers (cash flow, insurance, financing) with the day-to-day reality of a home.",
               "I started this site because the same questions come up again and again, from American families relocating south, from Spanish-speaking renters, and from investors abroad. Good answers shouldn't depend on which language you speak."]
         do_h, do = "What I do here", ["Write free guides about renting, owning and investing in Sarasota, in English and Spanish", "Answer questions by WhatsApp or the contact form", "Point you to the right kind of licensed professional when you need one"]
-        dont_h, dont = "What I don't do", ["Sell, list or rent out property for others", "Arrange loans or financing", "Receive anything for referrals"]
+        dont_h, dont = "What I don't do", ["Sell or list property, or act as a real estate agent or broker", "Arrange loans or financing", "Receive anything for referrals"]
         title = "About Alejandra Ortegon Aranda | Sarasota property management, in English and Spanish"
         desc = "Alejandra Ortegon Aranda is a bilingual property management professional in Sarasota, Florida, who writes plain-language guides for renters, homeowners and investors."
     else:
@@ -442,7 +442,7 @@ def build_about(lang):
               "Estudio Administración Comercial y Financiera en la Universidad Pedagógica y Tecnológica de Colombia (UPTC). Me gusta conectar los números (flujo de caja, seguros, financiamiento) con la realidad de un hogar.",
               "Creé este sitio porque las mismas preguntas llegan una y otra vez: de familias latinas que rentan por primera vez en Estados Unidos, de estadounidenses que se mudan al sur y de inversionistas en el extranjero. Una buena respuesta no debería depender del idioma que hablas."]
         do_h, do = "Lo que hago aquí", ["Escribo guías gratuitas sobre rentar, ser dueño e invertir en Sarasota, en español e inglés", "Respondo preguntas por WhatsApp o por el formulario de contacto", "Te indico qué tipo de profesional con licencia necesitas cuando haga falta"]
-        dont_h, dont = "Lo que no hago", ["Vender, listar o rentar propiedades de otras personas", "Conseguir préstamos o financiamiento", "Recibir pagos por referidos"]
+        dont_h, dont = "Lo que no hago", ["Vender o listar propiedades, o actuar como agente o corredor de bienes raíces", "Conseguir préstamos o financiamiento", "Recibir pagos por referidos"]
         title = "Sobre Alejandra Ortegón Aranda | Administración de propiedades en Sarasota, en español e inglés"
         desc = "Alejandra Ortegón Aranda es una profesional bilingüe de administración de propiedades en Sarasota, Florida, que escribe guías claras para inquilinos, propietarios e inversionistas."
     crumbs = [("/" if en else "/es/", t["home"]), (path, dict(t["nav"])[path])]
@@ -499,14 +499,14 @@ def build_simple(lang, kind):
         h1 = "Privacy" if en else "Privacidad"
         if en:
             items = [("What this site collects", f"Only what you type into a form: your name, your email and anything else you choose to share, such as a WhatsApp number, where you live, your language and your question."),
-                     ("How it is delivered", "Forms are delivered to my email inbox through FormSubmit (formsubmit.co), a form-to-email service."),
+                     ("How it is delivered", "Forms are delivered to my email inbox through FormSubmit (formsubmit.co), a third-party form-to-email service, which handles your message under its own terms. If you write to me on WhatsApp instead, that chat is handled by WhatsApp (Meta) under its own terms."),
                      ("What I use it for", "To answer you. If you ask for new guides, I also email you when a new guide is published."),
                      ("What I don't do", "I don't sell, rent or share your information, and this site has no advertising or analytics cookies."),
                      ("How to delete it", f"Email {S['email']} and ask me to delete your information or stop the emails. I'll do it.")]
             title, desc = "Privacy | Alejandra Ortegon Aranda", "How the contact and signup forms on this site handle your information."
         else:
             items = [("Qué recoge este sitio", "Solo lo que escribes en un formulario: tu nombre, tu correo y lo que decidas compartir, como un número de WhatsApp, dónde vives, tu idioma y tu pregunta."),
-                     ("Cómo se envía", "Los formularios llegan a mi correo a través de FormSubmit (formsubmit.co), un servicio que convierte formularios en correos."),
+                     ("Cómo se envía", "Los formularios llegan a mi correo a través de FormSubmit (formsubmit.co), un servicio externo que convierte formularios en correos y maneja tu mensaje según sus propias condiciones. Si me escribes por WhatsApp, esa conversación la maneja WhatsApp (Meta) según sus propias condiciones."),
                      ("Para qué lo uso", "Para responderte. Si pides las guías nuevas, también te escribo cuando publique una."),
                      ("Lo que no hago", "No vendo, alquilo ni comparto tu información, y este sitio no usa cookies de publicidad ni de analítica."),
                      ("Cómo borrarla", f"Escríbeme a {S['email']} y pídeme borrar tu información o dejar de recibir correos. Lo haré.")]
@@ -537,6 +537,12 @@ def page_404():
 
 
 def write(path, text):
+    # twin heading becomes a sibling paragraph so the heading text stays clean
+    text = re.sub(r'<span class="twin" lang="(\w+)">(.*?)</span></(h[1-3])>', r'</\3><p class="twin" lang="\1">\2</p>', text)
+    if "thanks" in path or "gracias" in path:
+        text = re.sub(r'<link rel="(canonical|alternate)"[^>]*>\n?', '', text)
+        text = re.sub(r'<script type="application/ld\+json">.*?</script>\n?', '', text, flags=re.S)
+        text = text.replace('</title>', '</title>\n<meta name="robots" content="noindex,follow">', 1)
     f = OUT / (path.lstrip("/") + ("index.html" if path.endswith("/") else ""))
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(text, encoding="utf-8")
@@ -564,7 +570,7 @@ def main():
         for p in (a, b):
             urls.append(f'<url><loc>{B + p}</loc><lastmod>{S["updated"]}</lastmod><xhtml:link rel="alternate" hreflang="en" href="{B + a}"/><xhtml:link rel="alternate" hreflang="es" href="{B + b}"/><xhtml:link rel="alternate" hreflang="x-default" href="{B + a}"/></url>')
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(urls) + "\n</urlset>\n", encoding="utf-8")
-    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /contact/thanks/\nDisallow: /es/contacto/gracias/\n\nSitemap: {B}/sitemap.xml\n", encoding="utf-8")
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {B}/sitemap.xml\n", encoding="utf-8")
     llms = [f"# {S['name']}", "", f"> Plain-language guides in English and Spanish about renting, owning and investing in Sarasota, Florida, written by {S['name']} ({S['name_es']}), a bilingual property management professional in Sarasota.", "",
             "Key facts (the same on every page):", f"- Based in Sarasota, Florida. Languages: English and Spanish.", "- Works in multifamily (apartment) property management for a Gulf Coast apartment company.",
             "- Holds a Florida real estate sales associate license that is currently inactive. Does not provide real estate brokerage services, does not arrange loans, receives nothing for referrals.",
