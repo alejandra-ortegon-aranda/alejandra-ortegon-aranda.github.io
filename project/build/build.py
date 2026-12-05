@@ -19,7 +19,7 @@ T = {
         "read": "Read the guide", "by": "By", "updated": "Updated", "toc": "In this guide",
         "disc": "This site is for educational purposes only and is not legal, tax, financial or immigration advice. Alejandra Ortegon Aranda holds a Florida real estate sales associate license that is currently inactive and does not provide real estate brokerage services. Opinions are her own and not those of her employer. Consult a licensed professional about your situation.",
         "f_guides": "Guides", "f_contact": "Contact", "f_line": "Plain answers about living, owning and investing in Sarasota, in English and Spanish.",
-        "privacy": "Privacy", "hint": "This page is also in Spanish.", "hint_go": "Ver en español", "close": "Close",
+        "privacy": "Privacy", "hint": "This page is also in Spanish.", "hint_go": "Ver en español", "close": "Close", "contact_label": "Contact Alejandra",
         "ctah": "Have a question about your situation?", "ctap": "Message me in English or Spanish. I'll answer what I can and tell you which licensed professional to ask for the rest.",
         "lang_name": "English"},
  "es": {"nav": [("/es/vivir/", "Vivir en Sarasota"), ("/es/invertir/", "Invertir desde cualquier lugar"), ("/es/sobre-mi/", "Sobre mí"), ("/es/contacto/", "Contacto")],
@@ -27,7 +27,7 @@ T = {
         "read": "Leer la guía", "by": "Por", "updated": "Actualizado", "toc": "En esta guía",
         "disc": "Este sitio es solo educativo y no es asesoría legal, tributaria, financiera ni migratoria. Alejandra Ortegón Aranda tiene una licencia de asociada de ventas de bienes raíces de Florida que actualmente está inactiva y no presta servicios de corretaje inmobiliario. Las opiniones son suyas y no de su empleador. Consulta a un profesional con licencia sobre tu situación.",
         "f_guides": "Guías", "f_contact": "Contacto", "f_line": "Respuestas claras para vivir, comprar e invertir en Sarasota, en español e inglés.",
-        "privacy": "Privacidad", "hint": "Esta página también está en inglés.", "hint_go": "View in English", "close": "Cerrar",
+        "privacy": "Privacidad", "hint": "Esta página también está en inglés.", "hint_go": "View in English", "close": "Cerrar", "contact_label": "Contactar a Alejandra",
         "ctah": "¿Tienes una pregunta sobre tu caso?", "ctap": "Escríbeme en español o en inglés. Respondo lo que pueda y te digo a qué profesional con licencia preguntarle el resto.",
         "lang_name": "Español"},
 }
@@ -120,7 +120,7 @@ def layout(path, title, desc, main, extra_ld=None, crumbs=None, og_type="website
 </head>
 <body>
 <a class="skip" href="#main">{t["skip"]}</a>
-<div class="langhint" id="langhint" hidden><div class="wrap"><span lang="{other_lang}">{t["hint"]}</span><a href="{other_link}" hreflang="{other_lang}" lang="{other_lang}">{t["hint_go"]}</a><button type="button" id="langclose">{t["close"]}</button></div></div>
+<aside class="langhint" id="langhint" aria-label="{t["hint_go"]}" hidden><div class="wrap"><span lang="{other_lang}">{t["hint"]}</span><a href="{other_link}" hreflang="{other_lang}" lang="{other_lang}">{t["hint_go"]}</a><button type="button" id="langclose">{t["close"]}</button></div></aside>
 <header class="hdr"><div class="wrap hdr-in">
 <a class="brand" href="{home}"><span class="mono" aria-hidden="true">{S["short"]}</span><span class="bn"><span>Alejandra</span><span>{"Ortegon Aranda" if lang == "en" else "Ortegón Aranda"}</span></span></a>
 <nav class="nav-wide" aria-label="Main">{nav}</nav>
@@ -139,7 +139,7 @@ def layout(path, title, desc, main, extra_ld=None, crumbs=None, og_type="website
 <p class="disc">{t["disc"]}</p>
 <p class="disc" style="border:0;padding:0;margin-top:8px">© {S["year"]} {E(NAME[lang])}</p>
 </div></footer>
-<div class="actbar"><a class="btn" href="{WA}">{ICON_CHAT}{t["wa"]}</a><a class="btn ghost" href="{t["nav"][3][0]}">{t["msg"]}</a></div>
+<nav class="actbar" aria-label="{t["contact_label"]}"><a class="btn" href="{WA}">{ICON_CHAT}{t["wa"]}</a><a class="btn ghost" href="{t["nav"][3][0]}">{t["msg"]}</a></nav>
 <script>
 (function(){{try{{var k="aoa-lang",h=document.getElementById("langhint"),s=localStorage.getItem(k),n=(navigator.language||"").slice(0,2);
 if(!s&&n&&n!=="{lang}"&&(n==="es"||n==="en")&&{"true" if other else "false"}){{h.hidden=false}}
@@ -419,7 +419,7 @@ def build_hub(lang, kind):
         desc = "What out-of-state and international investors should know before buying on Florida's Gulf Coast." if en else "Lo que debe saber un inversionista de otro estado o país antes de comprar en la costa del Golfo de Florida."
     TWIN[path] = h1
     crumbs = [("/" if en else "/es/", t["home"]), (path, dict(t["nav"])[path])]
-    main = head_block(path, h1, E(lead), crumbs) + f'<section class="sec" style="padding-top:48px"><div class="wrap">{tiles(paths, lang)}<p class="next">{E(nxt)}</p>{cta_box(lang)}</div></section>'
+    main = head_block(path, h1, E(lead), crumbs) + f'<section class="sec" style="padding-top:48px"><div class="wrap"><h2 class="sr">{"Guides" if en else "Guías"}</h2>{tiles(paths, lang)}<p class="next">{E(nxt)}</p>{cta_box(lang)}</div></section>'
     PAGES[path] = (path, title, desc, main, crumbs)
 
 

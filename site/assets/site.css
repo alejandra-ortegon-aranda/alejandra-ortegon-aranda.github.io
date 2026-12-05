@@ -214,3 +214,9 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--accent);outline-
 @media(min-width:760px){.actbar{display:none}}
 @media(max-width:759px){body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
 @media print{.hdr,.actbar,.ftr,.plx,.langhint{display:none}}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.prose a.btn{color:var(--on-accent);font-weight:700;text-decoration:none}
+.prose a.btn.ghost{color:var(--ink)}
+.prose a.btn.ghost:hover{color:#fff}
+.prose .cta-box a.btn.ghost{color:#fff}
+.prose .cta-box a.btn.ghost:hover{color:var(--ink)}
