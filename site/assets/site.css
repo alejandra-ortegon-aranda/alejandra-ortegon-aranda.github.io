@@ -245,3 +245,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--accent);outline-
  .plx .wrap{margin-top:-48px;position:relative;padding-bottom:8px}
  .plx blockquote{box-shadow:0 1px 0 var(--line);border:1px solid var(--line)}
 }
+.f2.sel{grid-template-columns:1fr}
+.kick-row{display:flex;align-items:center;gap:12px}
+.kick-av{width:56px;height:56px;border-radius:50%;flex:none}
+@media(min-width:900px){.kick-av{display:none}}

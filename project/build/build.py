@@ -17,7 +17,7 @@ T = {
  "en": {"nav": [("/live/", "Live in Sarasota"), ("/invest/", "Invest from Anywhere"), ("/about/", "About"), ("/contact/", "Contact")],
         "other": "Español", "menu": "Menu", "skip": "Skip to content", "home": "Home", "wa": "WhatsApp", "msg": "Send a message",
         "read": "Read the guide", "by": "By", "updated": "Updated", "toc": "In this guide",
-        "disc": "This site is for educational purposes only and is not legal, tax, financial or immigration advice. Alejandra Ortegon Aranda holds a Florida real estate sales associate license that is currently inactive and does not provide real estate brokerage services. Opinions are her own and not those of her employer. Consult a licensed professional about your situation.",
+        "disc": "This site is for educational purposes only and is not legal, tax, financial or immigration advice. Alejandra Ortegon Aranda holds a Florida real estate sales associate license that is currently inactive (<a href='https://www.myfloridalicense.com/wl11.asp?mode=0&amp;SID='>check it on the DBPR license search</a>) and does not provide real estate brokerage services. Opinions are her own and not those of her employer. Consult a licensed professional about your situation.",
         "f_guides": "Guides", "f_contact": "Contact", "f_line": "Plain answers about living, owning and investing in Sarasota, in English and Spanish.",
         "privacy": "Privacy", "hint": "Esta página también está en español.", "hint_go": "Ver en español", "close": "Cerrar", "contact_label": "Contact Alejandra",
         "ctah": "Have a question about your situation?", "ctap": "Message me in English or Spanish. I'll answer what I can and tell you which licensed professional to ask for the rest.",
@@ -25,7 +25,7 @@ T = {
  "es": {"nav": [("/es/vivir/", "Vivir en Sarasota"), ("/es/invertir/", "Invertir desde cualquier lugar"), ("/es/sobre-mi/", "Sobre mí"), ("/es/contacto/", "Contacto")],
         "other": "English", "menu": "Menú", "skip": "Ir al contenido", "home": "Inicio", "wa": "WhatsApp", "msg": "Enviar un mensaje",
         "read": "Leer la guía", "by": "Por", "updated": "Actualizado", "toc": "En esta guía",
-        "disc": "Este sitio es solo educativo y no es asesoría legal, tributaria, financiera ni migratoria. Alejandra Ortegón Aranda tiene una licencia de asociada de ventas de bienes raíces de Florida que actualmente está inactiva y no presta servicios de corretaje inmobiliario. Las opiniones son suyas y no de su empleador. Consulta a un profesional con licencia sobre tu situación.",
+        "disc": "Este sitio es solo educativo y no es asesoría legal, tributaria, financiera ni migratoria. Alejandra Ortegón Aranda tiene una licencia de asociada de ventas de bienes raíces de Florida que actualmente está inactiva (<a href='https://www.myfloridalicense.com/wl11.asp?mode=0&amp;SID='>verifícala en la búsqueda de licencias del DBPR</a>) y no presta servicios de corretaje inmobiliario. Las opiniones son suyas y no de su empleador. Consulta a un profesional con licencia sobre tu situación.",
         "f_guides": "Guías", "f_contact": "Contacto", "f_line": "Respuestas claras para vivir, comprar e invertir en Sarasota, en español e inglés.",
         "privacy": "Privacidad", "hint": "This page is also in English.", "hint_go": "View in English", "close": "Close", "contact_label": "Contactar a Alejandra",
         "ctah": "¿Tienes una pregunta sobre tu caso?", "ctap": "Escríbeme en español o en inglés. Respondo lo que pueda y te digo a qué profesional con licencia preguntarle el resto.",
@@ -189,7 +189,7 @@ def signup_form(lang, path):
 <p class="hp"><label>Leave empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></p>
 <div class="f2"><div class="field"><label for="{pid}-name">{"Your name" if en else "Tu nombre"}</label><input id="{pid}-name" type="text" name="name" autocomplete="name" required></div>
 <div class="field"><label for="{pid}-email">Email</label><input id="{pid}-email" type="email" name="email" autocomplete="email" required></div></div>
-<div class="f2"><div class="field"><label for="{pid}-need">{"I'm interested in" if en else "Me interesa"}</label><select id="{pid}-need" name="interest">{''.join(f'<option{" selected" if (k == 2 and ("invest" in path or "invertir" in path)) else ""}>{E(o)}</option>' for k, o in enumerate(opts))}</select></div>
+<div class="f2 sel"><div class="field"><label for="{pid}-need">{"I'm interested in" if en else "Me interesa"}</label><select id="{pid}-need" name="interest">{''.join(f'<option{" selected" if (k == 2 and ("invest" in path or "invertir" in path)) else ""}>{E(o)}</option>' for k, o in enumerate(opts))}</select></div>
 <div class="field"><label for="{pid}-lang">{"Language for emails" if en else "Idioma de los correos"}</label><select id="{pid}-lang" name="language">{'<option>English</option><option>Español</option>' if en else '<option>Español</option><option>English</option>'}</select></div></div>
 <label class="consent"><input type="checkbox" name="consent" value="yes" required><span>{"Yes, email me new guides. I can stop any time by replying to an email." if en else "Sí, envíame las guías nuevas por correo. Puedo dejar de recibirlas cuando quiera respondiendo un correo."} <a href="{"/privacy/" if en else "/es/privacidad/"}">{"How my information is used" if en else "Cómo se usa mi información"}</a></span></label>
 <button class="btn" type="submit">{"Send me new guides" if en else "Quiero recibir las guías"}</button>
@@ -214,7 +214,7 @@ def contact_form(lang):
 <div class="field"><label for="c-email">Email</label><input id="c-email" type="email" name="email" autocomplete="email" required></div></div>
 <div class="f2"><div class="field"><label for="c-wa">WhatsApp <span class="hint">{"(optional, with country code)" if en else "(opcional, con código de país)"}</span></label><input id="c-wa" type="tel" name="whatsapp" autocomplete="tel"></div>
 <div class="field"><label for="c-country">{"Where do you live now?" if en else "¿Dónde vives ahora?"}</label><input id="c-country" type="text" name="country" autocomplete="country-name"></div></div>
-<div class="f2"><div class="field"><label for="c-who">{"What fits you best?" if en else "¿Qué te describe mejor?"}</label><select id="c-who" name="situation">{''.join(f'<option>{E(o)}</option>' for o in who)}</select></div>
+<div class="f2 sel"><div class="field"><label for="c-who">{"What fits you best?" if en else "¿Qué te describe mejor?"}</label><select id="c-who" name="situation">{''.join(f'<option>{E(o)}</option>' for o in who)}</select></div>
 <div class="field"><label for="c-when">{"Any timing in mind? (optional)" if en else "¿Tienes una fecha en mente? (opcional)"}</label><select id="c-when" name="timeline">{''.join(f'<option>{E(o)}</option>' for o in when)}</select></div></div>
 <div class="field"><label for="c-lang">{"Preferred language" if en else "Idioma preferido"}</label><select id="c-lang" name="language">{''.join(f'<option>{o}</option>' for o in langs)}</select></div>
 <div class="field"><label for="c-msg">{"Your question" if en else "Tu pregunta"}</label><textarea id="c-msg" name="message" required></textarea></div>
@@ -376,7 +376,7 @@ def build_home(lang):
     faq_ld = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a, _ in faq]}
     about_url = "/about/" if en else "/es/sobre-mi/"
     main = f'''<section class="hero"><div class="wrap hero-grid">
-<div><p class="kick">{kick}</p><h1>{h("h1")}</h1><p class="lead">{E(lede)}</p>
+<div><div class="kick-row"><img class="kick-av" src="/assets/alejandra-avatar.jpg" width="56" height="56" alt=""><p class="kick">{kick}</p></div><h1>{h("h1")}</h1><p class="lead">{E(lede)}</p>
 <div class="row"><a class="btn" href="{rent}">{c1}</a><a class="btn ghost" href="{WA}">{ICON_CHAT}{c2}</a></div>
 <p class="small" style="margin-top:20px">{E(trust)}</p></div>
 <figure class="portrait"><img src="/assets/alejandra-520.jpg" srcset="/assets/alejandra-360.jpg 360w, /assets/alejandra-520.jpg 520w" sizes="(min-width:900px) 440px, 90vw" width="520" height="650" alt="{E(NAME[lang])}" fetchpriority="high"></figure>
@@ -498,7 +498,7 @@ def build_contact(lang):
     main = head_block(path, h1, E(intro), crumbs) + f'''<div class="wrap contact">
 <div><div class="card" style="margin-top:0"><h2>{fast_h}</h2><p>{fast}</p><a class="btn" href="{WA}">{ICON_CHAT}WhatsApp</a><p class="small" style="margin-top:12px">+1 513 415 4029</p></div>
 <p style="margin-top:24px">{mail} <a href="mailto:{S["email"]}">{S["email"]}</a></p>
-<p class="muted">{E(honest)}</p></div>
+<p class="muted">{E(honest)}</p><p class="muted">{DBPR[lang]}</p></div>
 {contact_form(lang)}
 </div>'''
     PAGES[path] = (path, title, desc, main, crumbs)

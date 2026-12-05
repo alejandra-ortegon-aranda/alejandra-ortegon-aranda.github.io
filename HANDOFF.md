@@ -31,3 +31,13 @@ Planning files: project/FACTS.md (only source of facts), project/work/<role>/ re
 - Forms use FormSubmit (free, no account, third party). NEEDS HER OK before going live; first real submission sends her an activation email she must click.
 - Next: Phase 4 review panel (fact-check guide legal content: SB 264, FIRPTA, Ch. 83; privacy page attorney check), then PT/FR, then Phase 5 (domain she buys, move site to root replacing course blog only after her yes, /sarasota/ redirect stubs, Search Console/Bing).
 - Preview locally: `cd site && python3 -m http.server 8765`.
+
+## Phase 4 review and fix (2026-12-05) DONE, waiting for her "go"
+- Panel (3 combined reviewers): reports in project/work/review-brand-ux, review-seo-a11y, review-facts.
+- Brand scores: first run whole site 6.9; re-check after fixes 8.0 (Home 8.3, ES home 8.1, Live 7.8, Invest 7.5, About 8.0, Contact 7.9, Guide 8.2). No Critical or High open except two that need her: new professional headshot (old file only 520x650) and more invest guides.
+- After re-check also fixed: DBPR license-search link in footer and contact, stacked select fields, phone avatar near kicker.
+- Lighthouse mobile 95 to 100 all categories, LCP 0.9 to 1.5 s, CLS 0. axe: 0 issues on 21 pages x 2 widths. No overflow at 320/390/640/1440.
+- Fact fixes done (deposit notice by email, SB 264 China rule and court status, 30% rent withholding, about page wording, privacy names FormSubmit and WhatsApp). Legal points still "verify with attorney".
+- Photos from her: watermarked studio photo (needs photographer permission + unwatermarked file) and a Miami street photo (not Sarasota, sunglasses). Neither used. Not committed (repo is public). Waiting for professional headshot and Sarasota photos.
+- Open for her: OK to use FormSubmit; real reply time for contact page; neutral email optional; can she reply in PT/FR; next guide (hidden costs of ownership).
+- To reach 9+: real headshot + Sarasota photos, 2 to 3 more guides, reply-time line.
