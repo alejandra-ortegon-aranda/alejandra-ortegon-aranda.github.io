@@ -22,3 +22,12 @@ Planning files: project/FACTS.md (only source of facts), project/work/<role>/ re
 - Declined parts (explained to her): building a database of wealthy people's private assets without consent; being paid to connect lenders and buyers without a license; inventing success claims.
 - Offered instead: opt-in investor lead magnet (bilingual guides -> form with budget, country, timeline, financing), reputation plan (owned site + profiles, Google "Results about you", people-search opt-outs, attorney for false content), license reactivation as the legal path to referral income.
 - Asked her: permission to search her name for a reputation audit; what she wants cleaned; license reactivation plans; recommended EN+ES first, PT+FR after launch.
+
+## Phase 3 build (2026-12-05)
+- Her answers: clean design + information; license reactivation planned next year (not on site); email a.aranda.realestate@gmail.com; phone/WhatsApp +1 513 415 4029. Name search found nothing negative.
+- Design chosen by me (she let me): direction C Bilingual Desk, Sarasota Modern palette, Instrument Serif + Instrument Sans (self-hosted, OFL).
+- Generator: `python3 project/build/build.py` (settings in project/build/settings.json, guides in project/build/content/guides) writes `site/` (21 pages EN+ES, sitemap, robots, llms.txt). Scan: `python3 project/build/scan.py` (banned words, em dashes). Share images: project/build/make_images.js.
+- Checks passed: no horizontal overflow at 320/390/1440/1920/2560; JSON-LD parses; no broken internal links; scan 0 problems; text >= 17px; buttons >= 48px.
+- Forms use FormSubmit (free, no account, third party). NEEDS HER OK before going live; first real submission sends her an activation email she must click.
+- Next: Phase 4 review panel (fact-check guide legal content: SB 264, FIRPTA, Ch. 83; privacy page attorney check), then PT/FR, then Phase 5 (domain she buys, move site to root replacing course blog only after her yes, /sarasota/ redirect stubs, Search Console/Bing).
+- Preview locally: `cd site && python3 -m http.server 8765`.

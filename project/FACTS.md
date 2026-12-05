@@ -19,6 +19,17 @@ Last updated: 2026-12-04
 - The new site is for what the /sarasota/ site does. English and Spanish.
 - It will replace the current course blog completely (at Phase 5, only after her final yes)
 
+## Confirmed in chat (2026-12-05)
+- Contact email: a.aranda.realestate@gmail.com
+- Phone / WhatsApp: +1 513 415 4029 (she chose form + WhatsApp; number not printed as text, used in the WhatsApp link)
+- Plans to reactivate her license next year (2027). Not published on the site.
+- Wants her name and information to look clean and consistent everywhere.
+- Languages wanted: EN, ES, PT, FR, auto by visitor language. Build EN + ES now; PT + FR after launch (recommended, not yet confirmed).
+- Design: she let me choose. Direction C (Bilingual Desk) + Sarasota Modern palette + Instrument Serif/Sans.
+
+## Reputation check (2026-12-05, two web searches for her name)
+- No results for her exact name; only other people with similar names. Nothing negative found. Task = build a clean, consistent presence, not remove content.
+
 ## Conflict to resolve
 - The old blog says "asociada de ventas con licencia en Florida" (sounds active). The Sarasota site says the license is inactive. We use INACTIVE wording until she confirms.
 

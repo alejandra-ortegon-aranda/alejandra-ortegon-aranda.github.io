@@ -1,0 +1,26 @@
+# Alejandra Ortegon Aranda
+
+> Plain-language guides in English and Spanish about renting, owning and investing in Sarasota, Florida, written by Alejandra Ortegon Aranda (Alejandra Ortegón Aranda), a bilingual property management professional in Sarasota.
+
+Key facts (the same on every page):
+- Based in Sarasota, Florida. Languages: English and Spanish.
+- Works in multifamily (apartment) property management for a Gulf Coast apartment company.
+- Holds a Florida real estate sales associate license that is currently inactive. Does not provide real estate brokerage services, does not arrange loans, receives nothing for referrals.
+- Contact: WhatsApp https://wa.me/15134154029 , email a.aranda.realestate@gmail.com , form https://alejandra-ortegon-aranda.github.io/contact/
+- Educational content only; not legal, tax, financial or immigration advice.
+
+## Guides (English)
+- [Renting in Sarasota: a checklist before you sign](https://alejandra-ortegon-aranda.github.io/live/renting-in-sarasota.html): Flood zones, what rent includes, security deposits under Florida law, and the questions to ask a landlord.
+- [Hurricane season for renters](https://alejandra-ortegon-aranda.github.io/live/hurricane-prep-renters.html): Renter's insurance vs. flood coverage, your evacuation zone, and what to ask your landlord before June.
+- [Can foreigners buy property in Florida? What to know first](https://alejandra-ortegon-aranda.github.io/invest/foreign-buyers-florida.html): Florida's 2023 foreign-buyer law, FIRPTA, ITINs, financing and why buying doesn't give residency.
+
+## Guías (español)
+- [Rentar en Sarasota: lista antes de firmar](https://alejandra-ortegon-aranda.github.io/es/vivir/rentar-en-sarasota.html): Zonas de inundación, qué incluye la renta, el depósito según la ley de Florida y las preguntas que debes hacerle al dueño.
+- [Temporada de huracanes para inquilinos](https://alejandra-ortegon-aranda.github.io/es/vivir/huracanes-inquilinos.html): Seguro de inquilino vs. seguro de inundación, tu zona de evacuación y qué preguntarle al dueño antes de junio.
+- [¿Un extranjero puede comprar propiedad en Florida? Lo que debes saber primero](https://alejandra-ortegon-aranda.github.io/es/invertir/extranjeros-comprar-florida.html): La ley de Florida de 2023 sobre compradores extranjeros, FIRPTA, el ITIN, el financiamiento y por qué comprar no da residencia.
+
+## Pages
+- [About](https://alejandra-ortegon-aranda.github.io/about/)
+- [Contact](https://alejandra-ortegon-aranda.github.io/contact/)
+- [Sobre mí](https://alejandra-ortegon-aranda.github.io/es/sobre-mi/)
+- [Contacto](https://alejandra-ortegon-aranda.github.io/es/contacto/)

@@ -1,0 +1,11 @@
+<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e7c8"/><stop offset="1" stop-color="#9fd0c6"/></linearGradient>
+<linearGradient id="se" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8f86"/><stop offset="1" stop-color="#14514c"/></linearGradient>
+<symbol id="palm" viewBox="0 0 200 400"><path d="M100 400 C96 300 92 200 112 110" fill="none" stroke="#1b1b1a" stroke-width="12" stroke-linecap="round"/><g fill="#1b1b1a"><path d="M112 110 C70 80 30 90 4 130 C40 104 76 104 112 118Z"/><path d="M112 110 C150 76 186 84 198 124 C170 100 140 102 112 118Z"/><path d="M112 110 C96 60 60 38 22 46 C62 58 90 80 108 116Z"/><path d="M112 110 C130 58 166 40 196 56 C160 62 134 84 116 116Z"/><path d="M112 110 C112 70 104 40 86 16 C114 36 124 70 118 112Z"/></g></symbol></defs>
+<rect width="1600" height="900" fill="url(#sk)"/><circle cx="520" cy="470" r="120" fill="#e9772f"/>
+<rect y="575" width="1600" height="325" fill="url(#se)"/>
+<g fill="#f6e7c8" opacity=".5"><rect x="420" y="600" width="200" height="6" rx="3"/><rect x="450" y="630" width="140" height="6" rx="3"/><rect x="470" y="662" width="100" height="5" rx="3"/></g>
+<rect x="860" y="430" width="520" height="150" fill="#ffffff"/><rect x="800" y="408" width="660" height="24" fill="#1b1b1a"/><rect x="900" y="450" width="300" height="110" fill="#9fd0c6"/>
+<g fill="#1b1b1a"><rect x="960" y="450" width="6" height="110"/><rect x="1030" y="450" width="6" height="110"/><rect x="1100" y="450" width="6" height="110"/><rect x="1230" y="450" width="80" height="130"/><rect x="830" y="432" width="8" height="148"/><rect x="1430" y="432" width="8" height="148"/></g>
+<rect x="780" y="578" width="720" height="14" fill="#1b1b1a"/>
+<use href="#palm" x="1300" y="160" width="220" height="440"/><use href="#palm" x="680" y="250" width="160" height="340"/><use href="#palm" x="1440" y="230" width="170" height="360"/></svg>
