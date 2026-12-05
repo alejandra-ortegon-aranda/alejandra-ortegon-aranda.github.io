@@ -16,3 +16,9 @@ Planning files: project/FACTS.md (only source of facts), project/work/<role>/ re
 - Phase 2: picker built and published (private artifact https://claude.ai/artifact/G2jtktsQXCbfqrbknkp4yZ, source project/design-picker/). WAITING for her pasted picks. Then: final tokens, logo direction, favicon, 1200x630 share card. Inspiration links still unopened (network blocked).
 - Environment note: Bash has no general internet. WebSearch works; WebFetch cannot resolve most hosts, so research is from search snippets only. Push to GitHub refused (403) until she reconnects GitHub; work exists only in this container.
 - First research pass used the wrong premise (active agent). Both agents re-briefed; reports in project/work/ being overwritten.
+
+## 2026-12-05 requests from her (in Spanish)
+- Wants: lead collection, millions in revenue, reputation as a successful entrepreneur, languages EN/ES/PT/FR auto-picked by visitor language, contact = form + WhatsApp. Did not pick a design; proposed default: direction C + Sarasota Modern palette.
+- Declined parts (explained to her): building a database of wealthy people's private assets without consent; being paid to connect lenders and buyers without a license; inventing success claims.
+- Offered instead: opt-in investor lead magnet (bilingual guides -> form with budget, country, timeline, financing), reputation plan (owned site + profiles, Google "Results about you", people-search opt-outs, attorney for false content), license reactivation as the legal path to referral income.
+- Asked her: permission to search her name for a reputation audit; what she wants cleaned; license reactivation plans; recommended EN+ES first, PT+FR after launch.
